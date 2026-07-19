@@ -2,150 +2,102 @@ import { useMemo } from "react";
 import allProducts from "../data/catalog.json";
 
 export default function NovedadesTicker() {
-  // Filtrar los nuevos patrones (añadidos en el último lote)
-  // - Accesorios: ID >= 219
-  // - Marcapáginas: ID >= 510
-  // - Amigurumis: ID >= 328 o nuevos IDs de juguetes (IDs >= 328)
-  // - Para Bebés: ID >= 415
-  const newProducts = useMemo(() => {
-    return allProducts.filter(p => 
-      (p.category === "Accesorios" && p.id >= 219) ||
-      (p.category === "Marcapáginas" && p.id >= 510) ||
-      (p.category === "Amigurumi" && p.id >= 328) ||
-      (p.category === "Para Bebés" && p.id >= 415)
-    );
+  // Selección de 5 fotos destacadas de las novedades
+  const featuredNovedades = useMemo(() => {
+    const idsToFind = [223, 328, 415, 510, 219];
+    return idsToFind
+      .map(id => allProducts.find(p => p.id === id))
+      .filter(Boolean); // Filtrar nulls por seguridad
   }, []);
 
-  // Fila 1: Accesorios y Marcapáginas (se desplaza a la izquierda)
-  const row1 = useMemo(() => {
-    const items = newProducts.filter(p => p.category === "Accesorios" || p.category === "Marcapáginas");
-    // Duplicar para el scroll infinito sin saltos
-    return [...items, ...items];
-  }, [newProducts]);
-
-  // Fila 2: Amigurumis y Para Bebés (se desplaza a la derecha)
-  const row2 = useMemo(() => {
-    const items = newProducts.filter(p => p.category === "Amigurumi" || p.category === "Para Bebés");
-    // Duplicar para el scroll infinito sin saltos
-    return [...items, ...items];
-  }, [newProducts]);
-
   return (
-    <section className="relative w-full bg-[#050505] pt-24 pb-28 overflow-hidden">
+    <section className="relative w-full bg-[#050505] pt-20 pb-24 overflow-hidden border-b border-white/5">
       
-      {/* Estilos locales autocontenidos para la marquesina animada */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes marqueeLeft {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes marqueeRight {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
-        }
-        .animate-marquee-left {
-          display: flex;
-          width: max-content;
-          animation: marqueeLeft 65s linear infinite;
-        }
-        .animate-marquee-right {
-          display: flex;
-          width: max-content;
-          animation: marqueeRight 65s linear infinite;
-        }
-        .marquee-container:hover .animate-marquee-left,
-        .marquee-container:hover .animate-marquee-right {
-          animation-play-state: paused;
-        }
-      `}} />
-
       {/* CABECERA SECCIÓN */}
-      <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col items-center text-center select-none">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-[#e27396] font-bold mb-3 block">
-          Recién salidos del taller
+      <div className="max-w-5xl mx-auto px-6 mb-16 flex flex-col items-center text-center select-none">
+        <span className="text-[9px] uppercase tracking-[0.3em] text-[#e27396] font-bold mb-3 block">
+          Piezas de Colección
         </span>
-        <h2 className="font-serif text-4xl md:text-6xl text-white italic font-bold">
+        <h2 className="font-serif text-3xl md:text-5xl text-white italic font-bold">
           Nuevas Creaciones
         </h2>
-        <p className="max-w-md mx-auto text-neutral-400 text-xs md:text-sm font-light mt-4 leading-relaxed">
-          Echa un vistazo a nuestros últimos diseños añadidos al catálogo. Diseños únicos hechos a mano con amor.
+        <p className="max-w-md mx-auto text-neutral-400 text-xs font-light mt-3 leading-relaxed">
+          Una cuidadosa selección de nuestros últimos trabajos del taller.
         </p>
       </div>
 
-      {/* CONTENEDOR DE MARQUESINAS CON GRADIENTES EN BORDES */}
-      <div className="marquee-container relative w-full flex flex-col gap-6 md:gap-8 z-10 before:absolute before:left-0 before:top-0 before:h-full before:w-16 md:before:w-48 before:bg-gradient-to-r before:from-[#050505] before:to-transparent before:z-20 after:absolute after:right-0 after:top-0 after:h-full after:w-16 md:after:w-48 after:bg-gradient-to-l after:from-[#050505] after:to-transparent after:z-20">
-        
-        {/* FILA 1: DESPLAZAMIENTO IZQUIERDA */}
-        <div className="w-full overflow-hidden flex">
-          <div className="animate-marquee-left gap-4 md:gap-6 pr-4 md:pr-6">
-            {row1.map((product, idx) => (
-              <a 
-                href={`/collections`}
-                key={`row1-${product.id}-${idx}`}
-                className="group relative w-40 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-white/5 bg-neutral-900 shadow-md hover:border-[#e27396]/40 hover:shadow-[0_0_20px_rgba(226,115,150,0.15)] transition-all duration-500 block flex-none cursor-pointer"
-              >
-                {/* Imagen */}
-                <img 
-                  src={product.img} 
-                  alt={product.title} 
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-                
-                {/* Gradiente sutil inferior */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
-                
-                {/* Info Text Overlay */}
-                <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-1">
-                  <span className="text-[7px] md:text-[8px] uppercase tracking-widest text-[#e27396] font-bold">
-                    {product.category}
-                  </span>
-                  <h4 className="text-xs md:text-sm font-serif italic text-white font-semibold truncate">
-                    {product.title.replace("Patrón PDF: ", "")}
-                  </h4>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+      {/* DISEÑO ASIMÉTRICO (CUADRATURA CHECKERBOARD / ZIG-ZAG) */}
+      <div className="max-w-5xl mx-auto px-6 flex flex-col gap-12 md:gap-16">
+        {featuredNovedades.map((product, index) => {
+          const isEven = index % 2 === 0;
+          const cleanTitle = product.title.replace("Patrón PDF: ", "");
 
-        {/* FILA 2: DESPLAZAMIENTO DERECHA */}
-        <div className="w-full overflow-hidden flex">
-          <div className="animate-marquee-right gap-4 md:gap-6 pr-4 md:pr-6">
-            {row2.map((product, idx) => (
-              <a 
-                href={`/collections`}
-                key={`row2-${product.id}-${idx}`}
-                className="group relative w-40 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-white/5 bg-neutral-900 shadow-md hover:border-[#e27396]/40 hover:shadow-[0_0_20px_rgba(226,115,150,0.15)] transition-all duration-500 block flex-none cursor-pointer"
-              >
-                {/* Imagen */}
-                <img 
-                  src={product.img} 
-                  alt={product.title} 
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-                
-                {/* Gradiente sutil inferior */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
-                
-                {/* Info Text Overlay */}
-                <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-1">
-                  <span className="text-[7px] md:text-[8px] uppercase tracking-widest text-[#e27396] font-bold">
-                    {product.category}
-                  </span>
-                  <h4 className="text-xs md:text-sm font-serif italic text-white font-semibold truncate">
-                    {product.title.replace("Patrón PDF: ", "")}
-                  </h4>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+          return (
+            <div 
+              key={product.id}
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center"
+            >
+              {isEven ? (
+                <>
+                  {/* COLUMNA 1: FOTO GRANDE */}
+                  <a 
+                    href="/collections" 
+                    className="group relative block aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/5 bg-neutral-900 shadow-lg hover:border-[#e27396]/20 transition-all duration-500 cursor-pointer"
+                  >
+                    <img 
+                      src={product.img} 
+                      alt={product.title} 
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-750 ease-out"
+                    />
+                  </a>
+                  
+                  {/* COLUMNA 2: NADA (TEXTO PORTFOLIO MINIMALISTA) */}
+                  <div className="flex flex-col justify-center px-4 py-2 select-none">
+                    <span className="text-[8px] uppercase tracking-[0.25em] text-[#e27396] font-bold mb-1">
+                      {product.category}
+                    </span>
+                    <h3 className="font-serif text-xl md:text-2xl text-white italic mb-2">
+                      0{index + 1}. {cleanTitle}
+                    </h3>
+                    <p className="text-[10px] text-neutral-400 font-light tracking-wide uppercase">
+                      Dificultad: {product.difficulty}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* COLUMNA 1: NADA (TEXTO PORTFOLIO MINIMALISTA) */}
+                  <div className="flex flex-col justify-center px-4 py-2 order-2 md:order-1 select-none md:text-right">
+                    <span className="text-[8px] uppercase tracking-[0.25em] text-[#e27396] font-bold mb-1">
+                      {product.category}
+                    </span>
+                    <h3 className="font-serif text-xl md:text-2xl text-white italic mb-2">
+                      0{index + 1}. {cleanTitle}
+                    </h3>
+                    <p className="text-[10px] text-neutral-400 font-light tracking-wide uppercase">
+                      Dificultad: {product.difficulty}
+                    </p>
+                  </div>
 
+                  {/* COLUMNA 2: FOTO GRANDE */}
+                  <a 
+                    href="/collections" 
+                    className="group relative block aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/5 bg-neutral-900 shadow-lg hover:border-[#e27396]/20 transition-all duration-500 cursor-pointer order-1 md:order-2"
+                  >
+                    <img 
+                      src={product.img} 
+                      alt={product.title} 
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-750 ease-out"
+                    />
+                  </a>
+                </>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* BOTÓN INVITACIÓN A VER TODO */}
+      {/* BOTÓN AL CATÁLOGO COMPLETO */}
       <div className="mt-20 flex justify-center relative z-10">
         <a 
           href="/collections" 
