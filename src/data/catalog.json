@@ -1,61 +1,1444 @@
 [
-  { "id": 100, "title": "Colección Invierno", "category": "Navidad", "img": "/invierno.webp" },
-  { "id": 107, "title": "Bufanda Cálida 0", "category": "Navidad", "img": "/invierno1.webp" },
-  { "id": 101, "title": "Bufanda Cálida 1", "category": "Navidad", "img": "/belen1.webp" },
-  { "id": 1010, "title": "Bufanda Cálida 2", "category": "Navidad", "img": "/belen2.webp" },
-  { "id": 102, "title": "Gorro Textura", "category": "Navidad", "img": "/invierno2.webp" },
-  { "id": 103, "title": "Cuello Lana", "category": "Navidad", "img": "/invierno3.webp" },
-  { "id": 104, "title": "Set Invierno", "category": "Navidad", "img": "/invierno4.webp" },
-  { "id": 105, "title": "Detalle Tejido", "category": "Navidad", "img": "/invierno5.webp" },
-  { "id": 106, "title": "Manta Suave", "category": "Navidad", "img": "/invierno6.webp" },
-
-  { "id": 200, "title": "Pañuelo", "category": "Accesorios", "img": "/pañuelo.webp" },
-  { "id": 201, "title": "Accesorio 1", "category": "Accesorios", "img": "/accesorio1.webp" },
-  { "id": 202, "title": "Accesorio 2", "category": "Accesorios", "img": "/accesorio2.webp" },
-  { "id": 203, "title": "Accesorio 3", "category": "Accesorios", "img": "/accesorio3.webp" },
-  { "id": 204, "title": "Accesorio 4", "category": "Accesorios", "img": "/accesorio4.webp" },
-  { "id": 205, "title": "Accesorio 5", "category": "Accesorios", "img": "/accesorio5.webp" },
-  { "id": 206, "title": "Accesorio 6", "category": "Accesorios", "img": "/acesorio6.webp" }, 
-  { "id": 207, "title": "Accesorio 7", "category": "Accesorios", "img": "/accesorio7.webp" },
-  { "id": 208, "title": "Accesorio 8", "category": "Accesorios", "img": "/accesorio8.webp" },
-  { "id": 209, "title": "Accesorio 9", "category": "Accesorios", "img": "/accesorio9.webp" },
-  { "id": 210, "title": "Accesorio 10", "category": "Accesorios", "img": "/accesorio10.webp" },
-  { "id": 211, "title": "Accesorio 11", "category": "Accesorios", "img": "/accesorio11.webp" },
-  { "id": 212, "title": "Pendientes", "category": "Accesorios", "img": "/pendientes.webp" },
-
-  { "id": 301, "title": "Amigurumi 1", "category": "Amigurumi", "img": "/juguete1.webp" },
-  { "id": 302, "title": "Amigurumi 2", "category": "Amigurumi", "img": "/juguete2.webp" },
-  { "id": 303, "title": "Muñeco Apego", "category": "Amigurumi", "img": "/juguete3.webp" },
-  { "id": 304, "title": "Osito Tejido", "category": "Amigurumi", "img": "/juguete4.webp" },
-  { "id": 305, "title": "Conejito Suave", "category": "Amigurumi", "img": "/juguete5.webp" },
-  { "id": 306, "title": "Juguete 6", "category": "Amigurumi", "img": "/juguete6.webp" },
-  { "id": 307, "title": "Juguete 7", "category": "Amigurumi", "img": "/juguete7.webp" },
-  { "id": 308, "title": "Juguete 8", "category": "Amigurumi", "img": "/juguete8.webp" },
-  { "id": 309, "title": "Juguete 9", "category": "Amigurumi", "img": "/juguete9.webp" },
-  { "id": 311, "title": "Juguete 11", "category": "Amigurumi", "img": "/juguete11.webp" },
-  { "id": 313, "title": "Juguete 13", "category": "Amigurumi", "img": "/juguete13.webp" },
-  { "id": 314, "title": "Juguete 14", "category": "Amigurumi", "img": "/juguete14.webp" },
-  { "id": 315, "title": "Juguete 15", "category": "Amigurumi", "img": "/juguete15.webp" },
-  { "id": 316, "title": "Juguete 16", "category": "Amigurumi", "img": "/juguete16.webp" },
-  { "id": 317, "title": "Juguete 17", "category": "Amigurumi", "img": "/juguete17.webp" },
-  { "id": 318, "title": "Juguete 18", "category": "Amigurumi", "img": "/juguete18.webp" },
-  { "id": 319, "title": "Juguete 19", "category": "Amigurumi", "img": "/juguete19.webp" },
-  { "id": 320, "title": "Juguete 20", "category": "Amigurumi", "img": "/juguete20.webp" },
-  { "id": 321, "title": "Juguete 21", "category": "Amigurumi", "img": "/juguete21.webp" },
-  { "id": 322, "title": "Juguete 22", "category": "Amigurumi", "img": "/juguete22.webp" },
-  { "id": 323, "title": "Juguete 23", "category": "Amigurumi", "img": "/juguete23.webp" },
-  { "id": 324, "title": "Juguete 24", "category": "Amigurumi", "img": "/juguete24.webp" },
-
-  { "id": 300, "title": "Juguete Principal", "category": "Para Bebés", "img": "/juguete.webp" },
-  { "id": 310, "title": "Juguete 10", "category": "Para Bebés", "img": "/juguete10.webp" }, 
-  { "id": 312, "title": "Juguete 12", "category": "Para Bebés", "img": "/juguete12.webp" },
-  { "id": 325, "title": "Juguete 25", "category": "Para Bebés", "img": "/juguete25.webp" },
-  { "id": 326, "title": "Juguete 26", "category": "Para Bebés", "img": "/juguete26.webp" },
-  { "id": 327, "title": "Juguete 27", "category": "Para Bebés", "img": "/juguete27.webp" },
-  { "id": 401, "title": "Chupetero 1", "category": "Para Bebés", "img": "/chupetero1.webp" },
-  { "id": 402, "title": "Chupetero 2", "category": "Para Bebés", "img": "/chupetero2.webp" },
-
-  { "id": 501, "title": "Marcapáginas 1", "category": "Marcapáginas", "img": "/marca1.webp" },
-  { "id": 502, "title": "Marcapáginas 2", "category": "Marcapáginas", "img": "/marca2.webp" },
-  { "id": 503, "title": "Marcapáginas 3", "category": "Marcapáginas", "img": "/marca3.webp" }
+  {
+    "id": 200,
+    "title": "Patrón PDF: Pañuelo",
+    "category": "Accesorios",
+    "img": "/pañuelo.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 201,
+    "title": "Patrón PDF: Accesorio 1",
+    "category": "Accesorios",
+    "img": "/accesorio1.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 202,
+    "title": "Patrón PDF: Accesorio 2",
+    "category": "Accesorios",
+    "img": "/accesorio2.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 203,
+    "title": "Patrón PDF: Accesorio 3",
+    "category": "Accesorios",
+    "img": "/accesorio3.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 204,
+    "title": "Patrón PDF: Accesorio 4",
+    "category": "Accesorios",
+    "img": "/accesorio4.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 205,
+    "title": "Patrón PDF: Accesorio 5",
+    "category": "Accesorios",
+    "img": "/accesorio5.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 206,
+    "title": "Patrón PDF: Accesorio 6",
+    "category": "Accesorios",
+    "img": "/acesorio6.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 207,
+    "title": "Patrón PDF: Accesorio 7",
+    "category": "Accesorios",
+    "img": "/accesorio7.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 208,
+    "title": "Patrón PDF: Accesorio 8",
+    "category": "Accesorios",
+    "img": "/accesorio8.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 209,
+    "title": "Patrón PDF: Accesorio 9",
+    "category": "Accesorios",
+    "img": "/accesorio9.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 210,
+    "title": "Patrón PDF: Accesorio 10",
+    "category": "Accesorios",
+    "img": "/accesorio10.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 211,
+    "title": "Patrón PDF: Accesorio 11",
+    "category": "Accesorios",
+    "img": "/accesorio11.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 212,
+    "title": "Patrón PDF: Pendientes",
+    "category": "Accesorios",
+    "img": "/pendientes.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 219,
+    "title": "Patrón PDF: Accesorio 19",
+    "category": "Accesorios",
+    "img": "/accesorio19.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 220,
+    "title": "Patrón PDF: Accesorio 20",
+    "category": "Accesorios",
+    "img": "/accesorio20.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 221,
+    "title": "Patrón PDF: Accesorio 21",
+    "category": "Accesorios",
+    "img": "/accesorio21.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 222,
+    "title": "Patrón PDF: Accesorio 22",
+    "category": "Accesorios",
+    "img": "/accesorio22.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 223,
+    "title": "Patrón PDF: Accesorio 23",
+    "category": "Accesorios",
+    "img": "/accesorio23.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 224,
+    "title": "Patrón PDF: Accesorio 24",
+    "category": "Accesorios",
+    "img": "/accesorio24.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 225,
+    "title": "Patrón PDF: Accesorio 25",
+    "category": "Accesorios",
+    "img": "/accesorio25.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 226,
+    "title": "Patrón PDF: Accesorio 26",
+    "category": "Accesorios",
+    "img": "/accesorio26.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 227,
+    "title": "Patrón PDF: Accesorio 27",
+    "category": "Accesorios",
+    "img": "/accesorio27.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 228,
+    "title": "Patrón PDF: Accesorio 28",
+    "category": "Accesorios",
+    "img": "/accesorio28.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 229,
+    "title": "Patrón PDF: Accesorio 29",
+    "category": "Accesorios",
+    "img": "/accesorio29.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 230,
+    "title": "Patrón PDF: Accesorio 30",
+    "category": "Accesorios",
+    "img": "/accesorio30.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 231,
+    "title": "Patrón PDF: Accesorio 31",
+    "category": "Accesorios",
+    "img": "/accesorio31.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 232,
+    "title": "Patrón PDF: Accesorio 32",
+    "category": "Accesorios",
+    "img": "/accesorio32.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 233,
+    "title": "Patrón PDF: Accesorio 33",
+    "category": "Accesorios",
+    "img": "/accesorio33.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 234,
+    "title": "Patrón PDF: Accesorio 34",
+    "category": "Accesorios",
+    "img": "/accesorio34.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 235,
+    "title": "Patrón PDF: Accesorio 35",
+    "category": "Accesorios",
+    "img": "/accesorio35.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 236,
+    "title": "Patrón PDF: Accesorio 36",
+    "category": "Accesorios",
+    "img": "/accesorio36.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 237,
+    "title": "Patrón PDF: Accesorio 37",
+    "category": "Accesorios",
+    "img": "/accesorio37.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 238,
+    "title": "Patrón PDF: Accesorio 38",
+    "category": "Accesorios",
+    "img": "/accesorio38.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 239,
+    "title": "Patrón PDF: Accesorio 39",
+    "category": "Accesorios",
+    "img": "/accesorio39.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 240,
+    "title": "Patrón PDF: Accesorio 40",
+    "category": "Accesorios",
+    "img": "/accesorio40.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 241,
+    "title": "Patrón PDF: Accesorio 41",
+    "category": "Accesorios",
+    "img": "/accesorio41.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 242,
+    "title": "Patrón PDF: Accesorio 42",
+    "category": "Accesorios",
+    "img": "/accesorio42.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 243,
+    "title": "Patrón PDF: Accesorio 43",
+    "category": "Accesorios",
+    "img": "/accesorio43.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 248,
+    "title": "Patrón PDF: Accesorio 48",
+    "category": "Accesorios",
+    "img": "/accesorio48.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 301,
+    "title": "Patrón PDF: Amigurumi 1",
+    "category": "Amigurumi",
+    "img": "/juguete1.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 302,
+    "title": "Patrón PDF: Amigurumi 2",
+    "category": "Amigurumi",
+    "img": "/juguete2.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 303,
+    "title": "Patrón PDF: Muñeco Apego",
+    "category": "Amigurumi",
+    "img": "/juguete3.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 304,
+    "title": "Patrón PDF: Osito Tejido",
+    "category": "Amigurumi",
+    "img": "/juguete4.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 305,
+    "title": "Patrón PDF: Conejito Suave",
+    "category": "Amigurumi",
+    "img": "/juguete5.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 306,
+    "title": "Patrón PDF: Juguete 6",
+    "category": "Amigurumi",
+    "img": "/juguete6.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 307,
+    "title": "Patrón PDF: Juguete 7",
+    "category": "Amigurumi",
+    "img": "/juguete7.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 308,
+    "title": "Patrón PDF: Juguete 8",
+    "category": "Amigurumi",
+    "img": "/juguete8.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 309,
+    "title": "Patrón PDF: Juguete 9",
+    "category": "Amigurumi",
+    "img": "/juguete9.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 311,
+    "title": "Patrón PDF: Juguete 11",
+    "category": "Amigurumi",
+    "img": "/juguete11.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 313,
+    "title": "Patrón PDF: Juguete 13",
+    "category": "Amigurumi",
+    "img": "/juguete13.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 314,
+    "title": "Patrón PDF: Juguete 14",
+    "category": "Amigurumi",
+    "img": "/juguete14.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 315,
+    "title": "Patrón PDF: Juguete 15",
+    "category": "Amigurumi",
+    "img": "/juguete15.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 316,
+    "title": "Patrón PDF: Juguete 16",
+    "category": "Amigurumi",
+    "img": "/juguete16.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 317,
+    "title": "Patrón PDF: Juguete 17",
+    "category": "Amigurumi",
+    "img": "/juguete17.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 318,
+    "title": "Patrón PDF: Juguete 18",
+    "category": "Amigurumi",
+    "img": "/juguete18.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 319,
+    "title": "Patrón PDF: Juguete 19",
+    "category": "Amigurumi",
+    "img": "/juguete19.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 320,
+    "title": "Patrón PDF: Amigurumi 20",
+    "category": "Amigurumi",
+    "img": "/juguete20.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 321,
+    "title": "Patrón PDF: Amigurumi 21",
+    "category": "Amigurumi",
+    "img": "/juguete21.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 322,
+    "title": "Patrón PDF: Amigurumi 22",
+    "category": "Amigurumi",
+    "img": "/juguete22.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 323,
+    "title": "Patrón PDF: Amigurumi 23",
+    "category": "Amigurumi",
+    "img": "/juguete23.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 324,
+    "title": "Patrón PDF: Amigurumi 24",
+    "category": "Amigurumi",
+    "img": "/juguete24.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 325,
+    "title": "Patrón PDF: Amigurumi 25",
+    "category": "Amigurumi",
+    "img": "/juguete25.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 326,
+    "title": "Patrón PDF: Amigurumi 26",
+    "category": "Amigurumi",
+    "img": "/juguete26.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 327,
+    "title": "Patrón PDF: Amigurumi 27",
+    "category": "Amigurumi",
+    "img": "/juguete27.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 328,
+    "title": "Patrón PDF: Amigurumi 28",
+    "category": "Amigurumi",
+    "img": "/juguete28.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 329,
+    "title": "Patrón PDF: Amigurumi 29",
+    "category": "Amigurumi",
+    "img": "/juguete29.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 330,
+    "title": "Patrón PDF: Amigurumi 30",
+    "category": "Amigurumi",
+    "img": "/juguete30.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 331,
+    "title": "Patrón PDF: Amigurumi 31",
+    "category": "Amigurumi",
+    "img": "/juguete31.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 332,
+    "title": "Patrón PDF: Amigurumi 32",
+    "category": "Amigurumi",
+    "img": "/juguete32.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 501,
+    "title": "Patrón PDF: Marcapáginas 1",
+    "category": "Marcapáginas",
+    "img": "/marca1.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 502,
+    "title": "Patrón PDF: Marcapáginas 2",
+    "category": "Marcapáginas",
+    "img": "/marca2.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 503,
+    "title": "Patrón PDF: Marcapáginas 3",
+    "category": "Marcapáginas",
+    "img": "/marca3.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 510,
+    "title": "Patrón PDF: Marcapáginas 10",
+    "category": "Marcapáginas",
+    "img": "/marca10.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 511,
+    "title": "Patrón PDF: Marcapáginas 11",
+    "category": "Marcapáginas",
+    "img": "/marca11.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 512,
+    "title": "Patrón PDF: Marcapáginas 12",
+    "category": "Marcapáginas",
+    "img": "/marca12.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 513,
+    "title": "Patrón PDF: Marcapáginas 13",
+    "category": "Marcapáginas",
+    "img": "/marca13.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 514,
+    "title": "Patrón PDF: Marcapáginas 14",
+    "category": "Marcapáginas",
+    "img": "/marca14.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 515,
+    "title": "Patrón PDF: Marcapáginas 15",
+    "category": "Marcapáginas",
+    "img": "/marca15.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 516,
+    "title": "Patrón PDF: Marcapáginas 16",
+    "category": "Marcapáginas",
+    "img": "/marca16.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 100,
+    "title": "Patrón PDF: Colección Invierno",
+    "category": "Navidad",
+    "img": "/invierno.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 101,
+    "title": "Patrón PDF: Bufanda Cálida 1",
+    "category": "Navidad",
+    "img": "/belen1.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 102,
+    "title": "Patrón PDF: Gorro Textura",
+    "category": "Navidad",
+    "img": "/invierno2.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 103,
+    "title": "Patrón PDF: Cuello Lana",
+    "category": "Navidad",
+    "img": "/invierno3.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 104,
+    "title": "Patrón PDF: Set Invierno",
+    "category": "Navidad",
+    "img": "/invierno4.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 105,
+    "title": "Patrón PDF: Detalle Tejido",
+    "category": "Navidad",
+    "img": "/invierno5.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 106,
+    "title": "Patrón PDF: Manta Suave",
+    "category": "Navidad",
+    "img": "/invierno6.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 107,
+    "title": "Patrón PDF: Bufanda Cálida 0",
+    "category": "Navidad",
+    "img": "/invierno1.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 1010,
+    "title": "Patrón PDF: Bufanda Cálida 2",
+    "category": "Navidad",
+    "img": "/belen2.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 300,
+    "title": "Patrón PDF: Juguete Principal",
+    "category": "Para Bebés",
+    "img": "/juguete.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 310,
+    "title": "Patrón PDF: Juguete 10",
+    "category": "Para Bebés",
+    "img": "/juguete10.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 312,
+    "title": "Patrón PDF: Juguete 12",
+    "category": "Para Bebés",
+    "img": "/juguete12.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 401,
+    "title": "Patrón PDF: Chupetero 1",
+    "category": "Para Bebés",
+    "img": "/chupetero1.webp",
+    "price": 4.74,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 402,
+    "title": "Patrón PDF: Chupetero 2",
+    "category": "Para Bebés",
+    "img": "/chupetero2.webp",
+    "price": 5.49,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 415,
+    "title": "Patrón PDF: Juguete Bebé 15",
+    "category": "Para Bebés",
+    "img": "/bebe15.webp",
+    "price": 6.24,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 416,
+    "title": "Patrón PDF: Juguete Bebé 16",
+    "category": "Para Bebés",
+    "img": "/bebe16.webp",
+    "price": 3.99,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 417,
+    "title": "Patrón PDF: Juguete Bebé 17",
+    "category": "Para Bebés",
+    "img": "/bebe17.webp",
+    "price": 4.74,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 418,
+    "title": "Patrón PDF: Juguete Bebé 18",
+    "category": "Para Bebés",
+    "img": "/bebe18.webp",
+    "price": 5.49,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 419,
+    "title": "Patrón PDF: Juguete Bebé 19",
+    "category": "Para Bebés",
+    "img": "/bebe19.webp",
+    "price": 6.24,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 420,
+    "title": "Patrón PDF: Juguete Bebé 20",
+    "category": "Para Bebés",
+    "img": "/bebe20.webp",
+    "price": 3.99,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 421,
+    "title": "Patrón PDF: Juguete Bebé 21",
+    "category": "Para Bebés",
+    "img": "/bebe21.webp",
+    "price": 4.74,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 422,
+    "title": "Patrón PDF: Juguete Bebé 22",
+    "category": "Para Bebés",
+    "img": "/bebe22.webp",
+    "price": 5.49,
+    "difficulty": "Avanzado",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 423,
+    "title": "Patrón PDF: Juguete Bebé 23",
+    "category": "Para Bebés",
+    "img": "/bebe23.webp",
+    "price": 6.24,
+    "difficulty": "Principiante",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  },
+  {
+    "id": 424,
+    "title": "Patrón PDF: Juguete Bebé 24",
+    "category": "Para Bebés",
+    "img": "/bebe24.webp",
+    "price": 3.99,
+    "difficulty": "Intermedio",
+    "format": "PDF",
+    "languages": [
+      "ES",
+      "EN"
+    ],
+    "checkout_url": "#"
+  }
 ]

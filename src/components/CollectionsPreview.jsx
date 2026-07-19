@@ -12,11 +12,11 @@ const pool = {
 };
 
 const collections = [
-  { id: 1, title: "Navidad", subtitle: "Decoración de Invierno", category: "navidad", offset: false },
-  { id: 2, title: "Accesorios", subtitle: "Estética y Complementos", category: "accesorios", offset: true },
-  { id: 3, title: "Amigurumi", subtitle: "Figuras Tejidas", category: "amigurumi", offset: false },
+  { id: 2, title: "Accesorios", subtitle: "Estética y Complementos", category: "accesorios", offset: false },
   { id: 4, title: "Para Bebés", subtitle: "Ternura y Cuidado", category: "bebes", offset: true },
-  { id: 5, title: "Marcapáginas", subtitle: "Detalles en Papel", category: "marcapaginas", offset: false }
+  { id: 3, title: "Amigurumi", subtitle: "Figuras Tejidas", category: "amigurumi", offset: false },
+  { id: 5, title: "Marcapáginas", subtitle: "Detalles en Papel", category: "marcapaginas", offset: true },
+  { id: 1, title: "Navidad", subtitle: "Decoración de Invierno", category: "navidad", offset: false }
 ];
 
 export default function CollectionsPreview() {
