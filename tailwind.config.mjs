@@ -4,18 +4,25 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // 'serif' será nuestra fuente elegante (Cormorant)
-        serif: ['"Cormorant Garamond"', 'serif'],
-        // 'sans' será nuestra fuente limpia (Montserrat)
-        sans: ['"Montserrat"', 'sans-serif'],
+        // 'display' y 'serif' usan Gliker (con Fredoka como equivalente cercano gratuito)
+        display: ['"Gliker"', '"Fredoka"', 'sans-serif'],
+        serif: ['"Gliker"', '"Fredoka"', 'sans-serif'],
+        // 'script' usa Moontime (con Moon Dance como equivalente cercano gratuito)
+        script: ['"Moontime"', '"Moon Dance"', 'cursive'],
+        // 'sans' usa Kabel (con Josefin Sans como equivalente geométrico gratuito)
+        sans: ['"Kabel"', '"Josefin Sans"', 'sans-serif'],
       },
       colors: {
-        // Una paleta de colores personalizada y sofisticada
+        // Paleta oficial del Manual de Marca Heartmade By M
         brand: {
-          dark: '#1a1918',   // Un "casi negro" cálido (Carbón)
-          muted: '#8c8680',  // Taupe / Gris piedra
-          cream: '#f4f1ea',  // Blanco roto / Papel
-          rose: '#d4a3a3',   // Rosa antiguo / Palo de rosa (elegante, no chicle)
+          garnet: '#9D352F',    // Rojo teja / granate (acentos principales, CTAs)
+          tan: '#CAA584',       // Taupe / arena tostada (etiquetas, bordes suaves)
+          sage: '#C9DA8B',      // Verde pistacho / salvia (insignias, descarga inmediata)
+          cocoa: '#865D3D',     // Marrón cacao (titulares y superficies cálidas)
+          cocoaDark: '#4A321F', // Marrón cacao profundo (texto legible y barras oscuras)
+          mustard: '#FFDB59',   // Amarillo mostaza / miel (destacados e indicadores)
+          butter: '#FBF7AB',    // Amarillo mantequilla luminoso (fondos de marca)
+          cream: '#FFFDF0',     // Crema mantequilla suave (superficies de lectura)
         }
       }
     },

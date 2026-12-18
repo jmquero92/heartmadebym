@@ -1,47 +1,128 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.jsx';
-import Hero from '../components/Hero.astro';
-import NovedadesTicker from '../components/NovedadesTicker.jsx';
-import CollectionsPreview from '../components/CollectionsPreview.jsx';
-import HistoryShort from '../components/HistoryShort.astro';
-import InstagramSection from '../components/InstagramSection.astro';
-import ContactSection from '../components/ContactSection.astro';
+import Layout from "../layouts/Layout.astro";
+import CampaignHero from "../components/editorial/CampaignHero.astro";
+import Statement from "../components/editorial/Statement.astro";
+import NovedadesEditorial from "../components/editorial/NovedadesEditorial.astro";
+import CollectionsShowcase from "../components/editorial/CollectionsShowcase.astro";
+import Marquee from "../components/editorial/Marquee.astro";
+import Chapters from "../components/editorial/Chapters.astro";
+import SplitEditorial from "../components/editorial/SplitEditorial.astro";
+import Cta from "../components/editorial/Cta.astro";
+import InstagramSection from "../components/InstagramSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import catalog from "../data/catalog.json";
 ---
 
-<Layout title="Heartmade By M">
-    
-    <Navbar client:load />
+<Layout
+  title="Heartmade By M — Crochet Artesanal Hecho a Mano en España"
+  overlayHeader={true}
+>
+  {/* 1. CAMPAIGN HERO FULL-BLEED (Sin huecos bajo el menú) */}
+  <CampaignHero
+    eyebrow="Taller Artesanal · La Rambla, Córdoba"
+    heading="Tejido a mano, *con calma*."
+    text="Accesorios, detalles para bebés, amigurumis y piezas irrepetibles elaboradas punto a punto en nuestro taller."
+    cta={{ label: "Ver colecciones", href: "/collections" }}
+    secondaryCta={{ label: "Conocer el taller", href: "/atelier" }}
+    image="/accesorio43.webp"
+    imageAlt="Gargantilla artesanal de crochet en hilo dorado con piedras turquesa sobre madera natural"
+    focus="50% 45%"
+  />
 
-    <main class="w-full bg-[#f5f5f4]">
-      
-      <div class="relative w-full h-screen overflow-hidden">
-        <Hero />
-      </div>
+  {/* 2. MANIFIESTO EDITORIAL CON FOTO A LA IZQUIERDA Y EFECTO DE TINTA AL DESPLAZAR */}
+  <Statement
+    eyebrow="La esencia"
+    heading="No es solo lana ni hilo. Es **tiempo dedicado** a dar forma a piezas únicas, tejidas sin prisas y pensadas para acompañarte siempre."
+    text={`Cada creación de nuestro archivo de ${catalog.length} piezas nace en pequeñas series o bajo encargo, cuidando cada textura y acabado desde el primer punto.`}
+    cta={{ label: "Leer nuestra historia", href: "/atelier" }}
+    image="/pendientes.webp"
+    imageAlt="Tres pares de pendientes artesanales de crochet en tonos cacao, mostaza y coral sobre tela clara al sol"
+    imageSide="left"
+    imageRatio="portrait"
+    highlight={true}
+  />
 
-      {/* SECCIÓN NOVEDADES DESLIZANTES */}
-      <NovedadesTicker client:load />
+  {/* 3. NOVEDADES — FOTOGRAFÍAS HORIZONTALES LIMPIAS SIN TÍTULOS */}
+  <NovedadesEditorial id="novedades" tone="muted" />
 
-      <div class="relative z-10 w-full bg-[#f5f5f4]">
-        
-        <div id="colecciones">
-            <CollectionsPreview client:visible={{rootMargin: "200px"}} />
-        </div>
+  {/* 4. LAS CINCO COLECCIONES (LOOKBOOK ESCALONADO CADDOW) */}
+  <CollectionsShowcase id="colecciones" tone="default" />
 
-        <div id="historia">
-            <HistoryShort />
-        </div>
+  {/* 5. CINTA EDITORIAL ACCESIBLE */}
+  <Marquee
+    tone="inverse"
+    items={[
+      "Hecho a mano en España",
+      "Punto a punto",
+      "Algodón e hilos seleccionados",
+      "Piezas irrepetibles",
+      "La Rambla, Córdoba",
+      "Artesanía lenta",
+    ]}
+  />
 
-        <div>
-            <InstagramSection />
-        </div>
+  {/* 6. CÓMO NACE CADA PIEZA (3 CAPÍTULOS CON TEXTO STICKY) */}
+  <Chapters
+    id="proceso"
+    tone="default"
+    eyebrow="En la mesa de trabajo"
+    heading="Cómo nace cada pieza, *en tres gestos*"
+    text="Detrás de cada accesorio, sonajero o amigurumi hay horas de dedicación silenciosa y respeto por el oficio."
+    items={[
+      {
+        heading: "La elección del hilo",
+        text: "Seleccionamos algodones naturales, lanas suaves y fornituras de madera o latón pensando en cómo se sentirán al tacto y cómo envejecerán con el uso.",
+        image: "/portada.webp",
+        imageAlt: "Ovillos de algodón y colección de agujas de ganchillo sobre mesa de madera",
+      },
+      {
+        heading: "Punto a punto, sin prisas",
+        text: "Cada forma se construye vuelta a vuelta a mano alzada, ajustando la tensión de cada puntada para lograr volumen, ligereza y un acabado limpio.",
+        image: "/accesorio11.webp",
+        imageAlt: "Pendientes florales de ganchillo en hilo metálico sobre cartón kraft artesanal",
+      },
+      {
+        heading: "El detalle y la entrega",
+        text: "Rematamos manualmente cada costura, comprobamos la suavidad y preparamos cada pieza para llegar lista como un pequeño tesoro hecho con el corazón.",
+        image: "/origen.webp",
+        imageAlt: "Trío de pollitos de crochet amarillo hechos a mano sobre tela bordada",
+      },
+    ]}
+  />
 
-        <div id="contacto">
-            <ContactSection />
-        </div>
+  {/* 7. EL ORIGEN (SPLIT EDITORIAL 6+6) */}
+  <SplitEditorial
+    id="historia"
+    tone="muted"
+    eyebrow="El origen"
+    heading="De un ovillo olvidado a un *taller compartido*"
+    text={`Todo comenzó con un ovillo olvidado y la necesidad de frenar el ritmo. En Heartmade By M creemos que el verdadero lujo no es la prisa, sino las horas dedicadas a crear algo irrepetible.
 
-      </div>
+Dicen que la creatividad se multiplica cuando se comparte. De la mano de mi gran amiga, disfruto no solo del proceso de crear, sino de capturar cada detalle para vosotros: un tándem entre hilos y cámaras unido por la pasión de hacer las cosas con el corazón.`}
+    image="/accesorio10.webp"
+    imageAlt="Primer plano de pendiente floral tejido a mano en ganchillo dorado"
+    imageSide="right"
+    ratio="portrait"
+    cta={{ label: "Visitar el taller", href: "/atelier" }}
+    secondaryCta={{ label: "Ver las 5 colecciones", href: "/collections" }}
+  />
 
-    </main>
-    
+  {/* 8. BLOQUE DESTACADO EN VERDE SALVIA (#C9DA8B) — ENCARGOS Y ARCHIVO */}
+  <Cta
+    id="encargos"
+    tone="sage"
+    eyebrow="Detalles con alma"
+    heading="¿Buscas una pieza *irrepetible*?"
+    text="Explora el catálogo completo de nuestras cinco colecciones o escríbenos para encargar un detalle personalizado para ti o para regalar."
+    cta={{ label: "Explorar las colecciones", href: "/collections" }}
+    secondaryCta={{ label: "Consultar un encargo", href: "/#contacto" }}
+    image="/belen1.webp"
+    imageAlt="Nacimiento navideño tejido artesanalmente a ganchillo sobre base de madera"
+  />
+
+  {/* 9. COMUNIDAD INSTAGRAM */}
+  <InstagramSection id="comunidad" tone="default" />
+
+  {/* 10. CONTACTO Y MAPA DEL TALLER */}
+  <ContactSection id="contacto" tone="muted" />
 </Layout>

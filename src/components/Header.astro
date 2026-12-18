@@ -1,0 +1,371 @@
+---
+// Site header adapted from Caddow (MIT): links left, brand wordmark centred,
+// contact CTA right. On `/` it overlays the campaign hero with a feathered
+// contrast scrim (zero gap between header and hero). Below 56rem it folds into
+// a zero-JS accessible <details> menu drawer.
+import Icon from "./editorial/Icon.astro";
+import { isCurrent, navigation, site } from "../lib/site";
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const pathname = Astro.url.pathname;
+const links = navigation.header;
+const cta = navigation.cta;
+---
+
+<header class:list={["site-header", { "site-header--overlay on-image": overlay }]}>
+  <div class="ed-container site-header__inner">
+    <a class="button skip-link" href="#main">Saltar al contenido</a>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <ul role="list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isCurrent(link.href, pathname) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      class="wordmark"
+      href="/"
+      aria-label={site.fullName}
+      aria-current={isCurrent("/", pathname) ? "page" : undefined}
+    >
+      <span class="wordmark__main">{site.name}</span>
+      <span class="wordmark__sig">{site.signature}</span>
+    </a>
+
+    <div class="site-header__end">
+      {
+        cta && (
+          <a
+            class="site-header__cta"
+            href={cta.href}
+            aria-current={isCurrent(cta.href, pathname) ? "page" : undefined}
+          >
+            {cta.label}
+          </a>
+        )
+      }
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">
+          <span class="menu__label menu__label--open">Menú</span>
+          <span class="menu__label menu__label--close">Cerrar</span>
+          <span class="menu__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="menu__panel tone-default">
+          <nav aria-label="Navegación móvil">
+            <ul role="list">
+              {
+                [{ label: "Inicio", href: "/" }, ...links, ...(cta ? [cta] : [])].map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={isCurrent(link.href, pathname) ? "page" : undefined}
+                    >
+                      <span>{link.label}</span>
+                      <Icon name="arrow-right" size={20} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.querySelectorAll("[data-menu]").forEach((menu) => {
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) menu.open = false;
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 30;
+    background: var(--color-background);
+    color: var(--color-text);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .site-header--overlay {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    background: transparent;
+    border-block-end-color: transparent;
+    color: var(--tone-text);
+  }
+
+  .site-header--overlay::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: calc(100% + clamp(3.5rem, 9vh, 6.5rem));
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-shade) calc(var(--shade-header) * 100%), transparent) 0%,
+      color-mix(in srgb, var(--color-shade) calc(var(--shade-header) * 75%), transparent) 62%,
+      transparent 100%
+    );
+  }
+
+  .site-header--overlay > * {
+    position: relative;
+  }
+
+  .site-header__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: var(--header-height);
+  }
+
+  .wordmark {
+    justify-self: start;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .wordmark__main {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
+    font-weight: var(--weight-display-strong);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .wordmark__sig {
+    font-family: var(--font-script);
+    font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.95rem);
+    font-weight: 400;
+    color: var(--tone-accent-em, var(--color-accent));
+    letter-spacing: 0.01em;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a,
+  .site-header__cta {
+    position: relative;
+    display: block;
+    padding-block: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-nav a::after,
+  .site-header__cta::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.2rem;
+    block-size: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration) var(--ease-out);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a[aria-current="page"]::after,
+  .site-header__cta:hover::after,
+  .site-header__cta[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .site-header__end {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--space-m);
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+
+  /* Mobile menu drawer (<details>) */
+  .menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding-inline: var(--space-xs);
+    margin-inline-end: calc(-1 * var(--space-xs));
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .menu__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu__label--close,
+  .menu[open] .menu__label--open {
+    display: none;
+  }
+
+  .menu[open] .menu__label--close {
+    display: inline;
+  }
+
+  .menu__icon {
+    position: relative;
+    inline-size: 1.4rem;
+    block-size: 0.5rem;
+  }
+
+  .menu__icon::before,
+  .menu__icon::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    block-size: 1.5px;
+    background: currentColor;
+    transition: transform var(--duration) var(--ease-out), top var(--duration) var(--ease-out);
+  }
+
+  .menu__icon::before {
+    top: 0;
+  }
+
+  .menu__icon::after {
+    top: calc(100% - 1.5px);
+  }
+
+  .menu[open] .menu__icon::before,
+  .menu[open] .menu__icon::after {
+    top: calc(50% - 0.75px);
+    transform: rotate(45deg);
+  }
+
+  .menu[open] .menu__icon::after {
+    transform: rotate(-45deg);
+  }
+
+  .menu__panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    padding: var(--space-s) var(--page-margin) var(--space-xl);
+    background: var(--tone-bg);
+    color: var(--tone-text);
+    border-block: var(--border-width) solid var(--tone-line);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .menu__panel ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu__panel li + li {
+    border-block-start: var(--border-width) solid var(--tone-line);
+  }
+
+  .menu__panel a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-s);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+    color: var(--tone-text);
+    text-decoration: none;
+  }
+
+  .menu__panel a[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu__panel {
+      animation: menu-in var(--duration) var(--ease-out);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @media (min-width: 58rem) {
+    .site-header__inner {
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .site-nav {
+      display: block;
+    }
+
+    .wordmark {
+      justify-self: center;
+    }
+
+    .site-header__cta {
+      display: block;
+    }
+
+    .menu {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+// Mosaic editorial photo gallery adapted from Caddow's Gallery (MIT):
+// One large 6-column frame beside four 3-column frames on the 12-column grid.
+import Section from "./Section.astro";
+import SectionHeader from "./SectionHeader.astro";
+import Media from "./Media.astro";
+import type { Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  eyebrow?: string;
+  heading?: string;
+  text?: string;
+  items: Array<{ image: string; imageAlt: string; href?: string }>;
+}
+
+const { id = "galeria-taller", tone = "default", eyebrow, heading, text, items } = Astro.props;
+const headingId = heading ? `${id}-heading` : undefined;
+const mosaic = ["portrait", "square", "portrait", "portrait", "square"] as const;
+---
+
+<Section type="gallery" id={id} tone={tone} labelledby={headingId} label={eyebrow}>
+  <SectionHeader eyebrow={eyebrow} heading={heading} text={text} headingId={headingId} />
+  <ul class="gallery gallery--mosaic" role="list">
+    {
+      items.map((item, i) => (
+        <li class="reveal-on-scroll">
+          {item.href ? (
+            <a href={item.href} class="gallery__link" aria-label={item.imageAlt}>
+              <div class="gallery__item frame">
+                <Media src={item.image} alt={item.imageAlt} ratio={mosaic[i % 5]} />
+              </div>
+            </a>
+          ) : (
+            <div class="gallery__item frame">
+              <Media src={item.image} alt={item.imageAlt} ratio={mosaic[i % 5]} />
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery__item {
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  .gallery__link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .gallery--mosaic > li:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 60rem) {
+    .gallery {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .gallery--mosaic > li:nth-child(5n + 1) {
+      grid-column: 1 / span 6;
+      grid-row: span 2;
+    }
+
+    .gallery--mosaic > li:not(:nth-child(5n + 1)) {
+      grid-column: span 3;
+    }
+  }
+</style>

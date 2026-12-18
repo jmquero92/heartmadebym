@@ -1,0 +1,232 @@
+---
+// Editorial statement with scroll-inking words adapted from Caddow (MIT),
+// optionally accompanied by an editorial photograph on the left or right.
+import Section from "./Section.astro";
+import Actions from "./Actions.astro";
+import Media from "./Media.astro";
+import { inline, paragraphs, type Link, type RatioName, type Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  eyebrow?: string;
+  heading: string;
+  text?: string;
+  cta?: Link;
+  image?: string;
+  imageAlt?: string;
+  imageSide?: "left" | "right";
+  imageRatio?: RatioName;
+  highlight?: boolean;
+  level?: number;
+}
+
+const {
+  id,
+  tone = "default",
+  eyebrow,
+  heading,
+  text,
+  cta,
+  image,
+  imageAlt = "",
+  imageSide = "left",
+  imageRatio = "portrait",
+  highlight = true,
+  level = 2,
+} = Astro.props;
+
+const headingId = `${id ?? "statement"}-heading`;
+const Heading = (level === 1 ? "h1" : "h2") as "h1" | "h2";
+---
+
+<Section type="statement" id={id} tone={tone} labelledby={headingId}>
+  <div
+    class:list={[
+      "statement",
+      {
+        "statement--lead": level === 1,
+        "statement--with-image": Boolean(image),
+        [`statement--image-${imageSide}`]: Boolean(image),
+      },
+    ]}
+  >
+    {
+      image && (
+        <div class="statement__figure frame reveal-on-scroll">
+          <Media
+            src={image}
+            alt={imageAlt}
+            ratio={imageRatio}
+            class="statement__media media--capped"
+          />
+        </div>
+      )
+    }
+
+    <div class="statement__body">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <Heading
+        id={headingId}
+        class="statement__heading"
+        data-ink={highlight && level !== 1 ? "" : undefined}
+        set:html={inline(heading)}
+      />
+      {
+        (text || cta) && (
+          <div class="statement__foot">
+            {text && (
+              <div class="statement__text">
+                {paragraphs(text).map((part) => (
+                  <p>{part}</p>
+                ))}
+              </div>
+            )}
+            <Actions secondaryCta={cta} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  .statement {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .statement__body {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: start;
+  }
+
+  .statement__figure {
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  .statement__heading {
+    max-inline-size: 18em;
+    font-size: clamp(2rem, 1.25rem + 3vw, 3.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .statement--with-image .statement__heading {
+    font-size: clamp(1.9rem, 1.25rem + 2.35vw, 3.35rem);
+    max-inline-size: 16em;
+  }
+
+  .statement--lead .statement__heading {
+    font-size: var(--step-5);
+    line-height: 1.02;
+  }
+
+  .statement__heading :global(strong) {
+    font-weight: var(--weight-display-strong);
+    color: var(--tone-link);
+  }
+
+  .statement__foot {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+
+  .statement__text {
+    display: grid;
+    gap: var(--space-xs);
+    max-inline-size: 32em;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--tone-muted);
+  }
+
+  .statement__heading:global(.is-inking) :global(.ink) {
+    color: color-mix(in srgb, currentColor 38%, var(--tone-bg));
+    transition: color var(--duration) var(--ease-out);
+  }
+
+  .statement__heading:global(.is-inking) :global(.ink.is-on) {
+    color: inherit;
+  }
+
+  @media (min-width: 56rem) {
+    .statement--with-image {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(2rem, 4vw, 4.5rem);
+    }
+
+    .statement--image-left .statement__figure {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+    }
+
+    .statement--image-left .statement__body {
+      grid-column: 6 / -1;
+      grid-row: 1;
+    }
+
+    .statement--image-right .statement__body {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+    }
+
+    .statement--image-right .statement__figure {
+      grid-column: 8 / -1;
+      grid-row: 1;
+    }
+  }
+</style>
+
+<script>
+  const statements = [...document.querySelectorAll<HTMLElement>("[data-ink]")];
+  if (statements.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const sets = statements.map((el) => {
+      const texts: Text[] = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      const words: HTMLElement[] = [];
+      for (const node of texts) {
+        const parts = node.data.split(/(\s+)/).filter(Boolean);
+        node.replaceWith(
+          ...parts.map((part) => {
+            if (/^\s+$/.test(part)) return part;
+            const word = document.createElement("span");
+            word.className = "ink";
+            word.textContent = part;
+            words.push(word);
+            return word;
+          })
+        );
+      }
+      el.classList.add("is-inking");
+      return { el, words };
+    });
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const screen = innerHeight;
+      const atEnd = screen + scrollY >= document.documentElement.scrollHeight - 2;
+      for (const { el, words } of sets) {
+        const box = el.getBoundingClientRect();
+        const progress = atEnd
+          ? 1
+          : Math.min(1, Math.max(0, (screen * 0.85 - box.top) / (screen * 0.32 + box.height)));
+        const lit = Math.round(progress * words.length);
+        words.forEach((word, i) => word.classList.toggle("is-on", i < lit));
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  }
+</script>

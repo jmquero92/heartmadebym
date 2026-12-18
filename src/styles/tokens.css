@@ -1,0 +1,150 @@
+/*
+ * DESIGN TOKENS — Heartmade By M Editorial System
+ * Adapted from the MIT-licensed Caddow Astro Editorial template
+ * (https://github.com/fictiontribe/galley/tree/main/starters/astro-editorial)
+ * tuned to the official Heartmade By M Brand Manual palette & typographies:
+ *   #9D352F (Granate / Terracota) · #CAA584 (Arena / Taupe) · #C9DA8B (Salvia)
+ *   #865D3D (Cacao) · #FFDB59 (Mostaza / Miel) · #FBF7AB (Mantequilla)
+ *   Tipografías: Moontime, Gliker, Kabel (+ Google Fonts equivalents fallback)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Official Brand Manual Palette (WCAG AA tuned for editorial grounds) ── */
+  --brand-garnet: #9D352F;
+  --brand-tan: #CAA584;
+  --brand-sage: #C9DA8B;
+  --brand-cocoa: #865D3D;
+  --brand-cocoa-dark: #3B2616;
+  --brand-mustard: #FFDB59;
+  --brand-butter: #FBF7AB;
+
+  /* Semantic roles */
+  --color-background: #FAF6E8;          /* Warm buttercream gallery paper */
+  --color-surface: #FFFDF5;             /* Elevated cream cards & inputs */
+  --color-surface-muted: #F3E9D4;       /* Warm sand-butter alternating bands */
+  --color-text: #3B2616;                /* Deep warm cocoa ink (>= 11:1) */
+  --color-text-muted: #724F34;          /* Brand cocoa tuned for >= 5.8:1 AA */
+  --color-border: #D9C2A7;              /* Hairlines derived from #CAA584 */
+  --color-border-strong: #865D3D;       /* Form borders & active dividers */
+
+  --color-accent: #9D352F;              /* Primary terracotta / garnet CTA */
+  --color-accent-strong: #7D2621;       /* Hover terracotta */
+  --color-accent-contrast: #FFFDF4;     /* Crisp cream text on garnet */
+  --color-accent-on-inverse: #FFDB59;   /* Honey gold link on dark cocoa */
+
+  --color-sage-bg: #C9DA8B;             /* Official sage green band */
+  --color-sage-line: #9FB065;
+  --color-sage-text: #322112;
+  --color-sage-muted: #4E3924;
+
+  --color-inverse-background: #382315;  /* Deep espresso cocoa */
+  --color-inverse-surface: #4A301E;
+  --color-inverse-text: #FAF4E0;
+  --color-inverse-muted: #D5B698;
+  --color-inverse-border: #60422D;
+
+  --color-error: #9D352F;
+  --color-error-on-inverse: #FFDB59;
+
+  /* Photograph legibility scrims (Caddow contrast-guaranteed shade system) */
+  --color-shade: #23150B;
+  --color-on-image: #FFFDF4;
+  --color-on-image-muted: #F0E3CE;
+  --shade-strong: 0.78;
+  --shade-large: 0.56;
+  --shade-header: 0.68;
+
+  --placeholder-light: #F3E9D4;
+  --placeholder-mid: #DFCBB2;
+  --placeholder-dark: #382315;
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  --font-display: "Gliker", "Fredoka", ui-rounded, sans-serif;
+  --font-script: "Moontime", "Moon Dance", cursive;
+  --font-body: "Kabel", "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Kabel", "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --weight-display: 500;
+  --weight-display-strong: 600;
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-mono: 600;
+
+  --tracking-display: -0.025em;
+  --tracking-caps: 0.18em;
+  --tracking-mono: 0.16em;
+  --leading-tight: 0.96;
+  --leading-snug: 1.12;
+  --leading-body: 1.65;
+
+  /* Fluid editorial type scale (Caddow) */
+  --step--2: clamp(0.72rem, 0.7rem + 0.08vw, 0.78rem);
+  --step--1: clamp(0.86rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1: clamp(1.15rem, 1.06rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.38rem, 1.2rem + 0.8vw, 1.9rem);
+  --step-3: clamp(1.7rem, 1.38rem + 1.45vw, 2.7rem);
+  --step-4: clamp(2rem, 1.45rem + 2.4vw, 3.6rem);
+  --step-5: clamp(2.4rem, 1.45rem + 4.1vw, 5.1rem);
+  --step-6: clamp(2.75rem, 1.3rem + 6vw, 6.8rem);
+  --step-7: clamp(3.1rem, 1.2rem + 7.5vw, 8.2rem);
+
+  --h2-size: clamp(2.1rem, 1.3rem + 3.1vw, 4.1rem);
+  --h3-size: var(--step-2);
+  --measure: 62ch;
+
+  /* ── Space & 12-Column Grid ─────────────────────────────────────────────── */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.7rem);
+  --space-l: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --space-xl: clamp(2.5rem, 1.9rem + 2.5vw, 4.25rem);
+  --space-2xl: clamp(3.5rem, 2.4rem + 4.5vw, 6.5rem);
+  --space-section: clamp(4rem, 2.6rem + 5.2vw, 7.25rem);
+
+  --container: 90rem;
+  --container-narrow: 48rem;
+  --page-margin: 1.25rem;
+  --gutter: 24px;
+  --header-height: 4.75rem;
+
+  /* ── Shape & Motion ─────────────────────────────────────────────────────── */
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-button: 0px;
+  --radius-image: 0px;
+  --border-width: 1px;
+
+  --shadow-raised: 0 20px 44px -18px rgba(56, 35, 21, 0.28);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration: 280ms;
+  --duration-slow: 1200ms;
+  --marquee-duration: 46s;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-margin: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-margin: clamp(4rem, 5vw, 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
+}

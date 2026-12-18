@@ -1,0 +1,91 @@
+---
+// Horizontal editorial showcase of recent workshop pieces:
+// Large clean 4:3 landscape photographs with zero titles over the photos,
+// linking straight to the full piece view in /collections.
+import Section from "./Section.astro";
+import SectionHeader from "./SectionHeader.astro";
+import Actions from "./Actions.astro";
+import Media from "./Media.astro";
+import { novedadesGallery, type Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+}
+
+const { id = "novedades", tone = "muted" } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<Section type="novedades" id={id} tone={tone} labelledby={headingId}>
+  <div class="novedades__head">
+    <SectionHeader
+      eyebrow="Recién salidos del taller"
+      heading="Novedades *de temporada*"
+      headingId={headingId}
+      class="novedades__header"
+    />
+    <Actions secondaryCta={{ label: "Ver archivo completo", href: "/collections" }} />
+  </div>
+
+  <ul class="novedades__grid" role="list">
+    {
+      novedadesGallery.map((item) => (
+        <li class="reveal-on-scroll">
+          <a
+            href={`/collections?item=${item.id}`}
+            class="novedades__card"
+            aria-label={item.alt}
+          >
+            <div class="frame novedades__frame">
+              <Media src={item.img} alt={item.alt} ratio="landscape" />
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .novedades__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-xl);
+    margin-block-end: var(--space-xl);
+  }
+
+  .novedades__head :global(.novedades__header) {
+    margin-block-end: 0;
+  }
+
+  .novedades__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gutter);
+    padding: 0;
+    list-style: none;
+  }
+
+  .novedades__card {
+    display: block;
+    text-decoration: none;
+  }
+
+  .novedades__frame {
+    border: var(--border-width) solid var(--tone-line);
+    transition: border-color var(--duration) var(--ease-out);
+  }
+
+  .novedades__card:hover .novedades__frame {
+    border-color: var(--color-accent);
+  }
+
+  @media (min-width: 40rem) {
+    .novedades__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

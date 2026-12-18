@@ -1,0 +1,47 @@
+---
+import type { Tone } from "../../lib/site";
+
+interface Props {
+  type: string;
+  id?: string;
+  tone?: Tone;
+  labelledby?: string;
+  label?: string;
+  width?: "normal" | "narrow" | "full";
+  enter?: boolean;
+  class?: string;
+  wrapClass?: string;
+}
+
+const {
+  type,
+  id,
+  tone = "default",
+  labelledby,
+  label,
+  width = "normal",
+  enter = false,
+  class: className,
+  wrapClass,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={["section", `section--${type}`, `tone-${tone}`, className]}
+  aria-labelledby={labelledby}
+  aria-label={labelledby ? undefined : label}
+  data-enter={enter ? "" : undefined}
+>
+  {Astro.slots.has("layer") && <slot name="layer" />}
+  <div
+    class:list={[
+      "wrap",
+      width === "full" ? "ed-container--full" : "ed-container",
+      { "ed-container--narrow": width === "narrow" },
+      wrapClass,
+    ]}
+  >
+    <slot />
+  </div>
+</section>

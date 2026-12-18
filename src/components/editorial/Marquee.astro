@@ -1,0 +1,146 @@
+---
+// Pure-CSS accessible marquee band adapted from Caddow (MIT).
+// Stops on hover, focus, or checkbox pause; wraps gracefully under reduced motion.
+import Section from "./Section.astro";
+import type { Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  items: string[];
+}
+
+const { id = "marquee", tone = "inverse", items } = Astro.props;
+const pauseId = `${id}-pause`;
+---
+
+<Section type="marquee" id={id} tone={tone} width="full" label={items.join(", ")}>
+  <div class="marquee">
+    <div class="marquee__track">
+      <ul class="marquee__list" role="list">
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+      <ul class="marquee__list marquee__list--copy" role="list" aria-hidden="true">
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <label class="marquee__pause" for={pauseId}>
+      <input id={pauseId} type="checkbox" />
+      <span>Pausar</span>
+    </label>
+  </div>
+</Section>
+
+<style>
+  :global(.section.section--marquee) {
+    padding-block: var(--space-m);
+    border-block: var(--border-width) solid var(--tone-line);
+  }
+
+  .marquee {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .marquee__track {
+    display: flex;
+    inline-size: max-content;
+  }
+
+  .marquee__list {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+    white-space: nowrap;
+  }
+
+  .marquee__list li {
+    display: flex;
+    align-items: center;
+  }
+
+  .marquee__list li::after {
+    content: "";
+    inline-size: 0.34em;
+    block-size: 0.34em;
+    margin-inline: 1.1em;
+    background: var(--brand-mustard);
+    transform: rotate(45deg);
+  }
+
+  .marquee__pause {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--page-margin);
+    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.35em 0.75em;
+    background: var(--tone-bg);
+    border: var(--border-width) solid var(--tone-line);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--tone-text);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--duration) var(--ease-out);
+  }
+
+  .marquee__pause input {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    margin: 0;
+    accent-color: var(--brand-mustard);
+  }
+
+  .marquee:hover .marquee__pause,
+  .marquee:focus-within .marquee__pause,
+  .marquee:has(input:checked) .marquee__pause {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track {
+      animation: marquee-scroll var(--marquee-duration) linear infinite;
+    }
+
+    .marquee:hover .marquee__track,
+    .marquee:focus-within .marquee__track,
+    .marquee:has(input:checked) .marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      inline-size: auto;
+      padding-inline: var(--page-margin);
+    }
+
+    .marquee__list {
+      flex-wrap: wrap;
+      white-space: normal;
+      row-gap: var(--space-2xs);
+    }
+
+    .marquee__list--copy,
+    .marquee__pause {
+      display: none;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+// Full-screen campaign hero adapted from Caddow (MIT).
+// Zero gap beneath the header (the header overlays this image on its own scrim),
+// and contrast-guaranteed feathered shade behind typography.
+import Section from "./Section.astro";
+import Actions from "./Actions.astro";
+import { inline, paragraphs, type Link, type Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  eyebrow?: string;
+  heading: string;
+  text?: string;
+  cta?: Link;
+  secondaryCta?: Link;
+  image: string;
+  imageAlt: string;
+  focus?: string;
+  size?: "full" | "tall";
+  enter?: boolean;
+}
+
+const {
+  id,
+  tone = "inverse",
+  eyebrow,
+  heading,
+  text,
+  cta,
+  secondaryCta,
+  image,
+  imageAlt,
+  focus = "50% 48%",
+  size = "full",
+  enter = true,
+} = Astro.props;
+
+const headingId = `${id ?? "campaign"}-heading`;
+---
+
+<Section
+  type="campaign-hero"
+  id={id}
+  tone={tone}
+  labelledby={headingId}
+  enter={enter}
+  class:list={["campaign", `campaign--${size}`]}
+>
+  <img
+    slot="layer"
+    class="campaign__image"
+    src={image}
+    alt={imageAlt}
+    width="1600"
+    height="1200"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    style={`--focus: ${focus}`}
+  />
+
+  <div class="campaign__copy on-image shade shade--large shade--bottom">
+    {eyebrow && <p class="eyebrow campaign__eyebrow">{eyebrow}</p>}
+    <h1 id={headingId} class="campaign__heading" set:html={inline(heading)} />
+    {
+      (text || cta || secondaryCta) && (
+        <div class="campaign__foot shade shade--strong shade--bottom">
+          {text && (
+            <div class="campaign__text">
+              {paragraphs(text).map((part) => (
+                <p>{part}</p>
+              ))}
+            </div>
+          )}
+          <Actions cta={cta} secondaryCta={secondaryCta} class="campaign__actions" />
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  :global(.section.campaign) {
+    min-block-size: max(36rem, 96svh);
+    padding-block: calc(var(--header-height) + var(--space-l)) var(--space-xl);
+    overflow: clip;
+    background: var(--placeholder-dark);
+  }
+
+  :global(.section.campaign--tall) {
+    min-block-size: max(30rem, 76svh);
+  }
+
+  .campaign__image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+  }
+
+  :global(.section.campaign > .wrap) {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .campaign__copy {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-s);
+    align-self: end;
+    justify-items: start;
+  }
+
+  .campaign__heading,
+  .campaign__eyebrow {
+    position: relative;
+    z-index: 1;
+  }
+
+  .campaign__eyebrow {
+    color: var(--brand-mustard);
+    --chip: color-mix(in srgb, var(--color-shade) 76%, transparent);
+    padding: 0.35em 0.75em;
+    background: var(--chip);
+  }
+
+  .campaign__eyebrow::before {
+    display: none;
+  }
+
+  .campaign__heading {
+    max-inline-size: 12em;
+    font-size: var(--step-7);
+    font-weight: var(--weight-display-strong);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: var(--color-on-image);
+  }
+
+  .campaign__foot {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: inherit;
+    margin-block-start: var(--space-2xs);
+    --shade-feather: 5rem;
+  }
+
+  .campaign__text {
+    display: grid;
+    gap: var(--space-xs);
+    max-inline-size: 30em;
+    font-size: var(--step-1);
+    line-height: 1.48;
+    color: var(--color-on-image);
+  }
+
+  @media (min-width: 56rem) {
+    .campaign__copy {
+      grid-column: 1 / span 9;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.m-enter [data-enter]) .campaign__image {
+      animation: campaign-settle calc(var(--duration-slow) * 1.6) var(--ease-out) both;
+    }
+
+    :global(html.m-enter [data-enter]) .campaign__copy > * {
+      animation: campaign-rise var(--duration-slow) var(--ease-out) both;
+    }
+
+    :global(html.m-enter [data-enter]) .campaign__copy > :nth-child(2) {
+      animation-delay: 110ms;
+    }
+
+    :global(html.m-enter [data-enter]) .campaign__copy > :nth-child(3) {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes campaign-settle {
+    from {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes campaign-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.2rem);
+    }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+// Editorial quotation beside portrait adapted from Caddow's Quote (MIT).
+import Section from "./Section.astro";
+import Media from "./Media.astro";
+import type { Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  quote: string;
+  name: string;
+  role?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { id = "cita", tone = "muted", quote, name, role, image, imageAlt = "" } = Astro.props;
+---
+
+<Section type="quote" id={id} tone={tone} label={name}>
+  <div class:list={["quote", { "quote--portrait": image }]}>
+    <div class="quote__body">
+      <blockquote class="quote__text">
+        <p>“{quote}”</p>
+      </blockquote>
+      <p class="quote__cite">
+        <span class="quote__name">{name}</span>
+        {role && <span class="label">{role}</span>}
+      </p>
+    </div>
+    {
+      image && (
+        <div class="quote__portrait frame">
+          <Media src={image} alt={imageAlt} ratio="square" class="quote__media media--capped" />
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  .quote {
+    display: grid;
+    gap: var(--space-l) var(--gutter);
+    align-items: center;
+  }
+
+  .quote__body {
+    display: grid;
+    gap: var(--space-l);
+    align-content: start;
+  }
+
+  .quote__text {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    max-inline-size: 16em;
+  }
+
+  .quote__cite {
+    display: grid;
+    gap: var(--space-3xs);
+    padding-block-start: var(--space-s);
+    border-block-start: var(--border-width) solid var(--tone-line);
+  }
+
+  .quote__name {
+    font-family: var(--font-script);
+    font-size: var(--step-3);
+    color: var(--color-accent);
+    line-height: 1;
+  }
+
+  .quote__portrait {
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  @media (min-width: 56rem) {
+    .quote {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .quote__portrait {
+      grid-column: 7 / -1;
+      grid-row: 1;
+    }
+
+    .quote__body {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .quote--portrait .quote__body {
+      grid-column: 1 / span 6;
+    }
+  }
+</style>

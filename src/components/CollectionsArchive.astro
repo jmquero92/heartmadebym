@@ -1,0 +1,965 @@
+---
+// Archivo interactivo 100 % Astro + JS nativo (cero hidratación React).
+// Filtrado instantáneo por categoría y búsqueda, parámetros URL (?category=, ?item=)
+// y lightbox editorial nativo con <dialog closedby="any">.
+import allProducts from "../data/catalog.json";
+import Icon from "./editorial/Icon.astro";
+
+const categories = [
+  "Todas",
+  "Accesorios",
+  "Para Bebés",
+  "Amigurumi",
+  "Marcapáginas",
+  "Navidad",
+];
+
+const categoryCounts: Record<string, number> = { Todas: allProducts.length };
+for (const cat of categories.slice(1)) {
+  categoryCounts[cat] = allProducts.filter((p) => p.category === cat).length;
+}
+---
+
+<div class="archive ed-container" id="collections-archive">
+  {/* BARRA EDITORIAL DE FILTROS Y BÚSQUEDA */}
+  <div class="archive__bar">
+    <div class="archive__tabs" role="tablist" aria-label="Filtrar por colección">
+      {
+        categories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={["archive__tab", { "is-active": idx === 0 }]}
+            aria-selected={idx === 0 ? "true" : "false"}
+            data-filter-cat={cat}
+          >
+            <span>{cat}</span>
+            <span class="archive__count">({categoryCounts[cat]})</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="archive__search-wrap">
+      <label class="visually-hidden" for="archive-search">
+        Buscar piezas por nombre o colección
+      </label>
+      <input
+        id="archive-search"
+        type="search"
+        class="archive__search"
+        placeholder="Buscar pieza..."
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
+  {/* CONTADOR ACTIVO */}
+  <p class="archive__status label" id="archive-status" aria-live="polite">
+    Mostrando {allProducts.length} de {allProducts.length} piezas
+  </p>
+
+  {/* ESTADO VACÍO */}
+  <div class="archive__empty" id="archive-empty" hidden>
+    <p class="archive__empty-title">No encontramos piezas con esa búsqueda</p>
+    <p class="archive__empty-text">
+      Prueba con otro término o vuelve a explorar el archivo completo del taller.
+    </p>
+    <button type="button" class="button" id="archive-reset">
+      Ver todas las piezas
+    </button>
+  </div>
+
+  {/* CUADRÍCULA LOOKBOOK */}
+  <ul class="archive__grid" id="archive-grid" role="list">
+    {
+      allProducts.map((product, index) => {
+        const images =
+          Array.isArray((product as { images?: string[] }).images) &&
+          (product as { images?: string[] }).images!.length > 0
+            ? (product as { images?: string[] }).images!
+            : [product.img];
+        return (
+          <li
+            class="archive__item"
+            data-id={String(product.id)}
+            data-category={product.category}
+            data-title={product.title}
+            data-img={images[0]}
+            data-images={JSON.stringify(images)}
+            data-search={`${product.title} ${product.category}`.toLowerCase()}
+          >
+            <button
+              type="button"
+              class="archive__card"
+              data-open-piece={String(product.id)}
+              aria-label={`Ver detalle de ${product.title} (${product.category}${images.length > 1 ? `, ${images.length} fotos` : ""})`}
+            >
+              <div class="frame archive__frame">
+                <img
+                  src={images[0]}
+                  alt={product.title}
+                  width="600"
+                  height="750"
+                  loading={index < 4 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : undefined}
+                  decoding="async"
+                  class="media archive__img"
+                />
+                {images.length > 1 && (
+                  <span class="archive__multi-badge" aria-hidden="true">
+                    {images.length} fotos
+                  </span>
+                )}
+              </div>
+
+              <div class="archive__meta">
+                <span class="archive__name">{product.title}</span>
+                <span class="archive__cat">{product.category}</span>
+              </div>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  {/* LIGHTBOX NATIVO (<dialog closedby="any">) — Modern Web Guidance */}
+  <dialog
+    id="piece-lightbox"
+    class="lightbox"
+    closedby="any"
+    aria-labelledby="piece-dialog-title"
+  >
+    <div class="lightbox__layout">
+      <button
+        type="button"
+        class="lightbox__close"
+        id="lightbox-close"
+        autofocus
+        aria-label="Cerrar vista de pieza"
+      >
+        <Icon name="close" size={18} />
+      </button>
+
+      <div class="lightbox__media-col">
+        <div class="lightbox__stage">
+          <img id="lightbox-img" src="" alt="" class="lightbox__img" />
+
+          <button
+            type="button"
+            id="lightbox-photo-prev"
+            class="lightbox__photo-btn lightbox__photo-btn--prev"
+            aria-label="Foto anterior de esta pieza"
+            hidden
+          >
+            <Icon name="arrow-left" size={16} />
+          </button>
+
+          <button
+            type="button"
+            id="lightbox-photo-next"
+            class="lightbox__photo-btn lightbox__photo-btn--next"
+            aria-label="Siguiente foto de esta pieza"
+            hidden
+          >
+            <Icon name="arrow-right" size={16} />
+          </button>
+
+          <span id="lightbox-photo-counter" class="lightbox__photo-counter tabular" hidden>
+            1 / 2
+          </span>
+        </div>
+
+        <div
+          id="lightbox-thumbs"
+          class="lightbox__thumbs"
+          role="group"
+          aria-label="Fotos de esta pieza"
+          hidden
+        ></div>
+      </div>
+
+      <div class="lightbox__body">
+        <div class="lightbox__top">
+          <p class="eyebrow" id="lightbox-category"></p>
+          <h1 id="piece-dialog-title" class="lightbox__title"></h1>
+          <p class="lightbox__desc">
+            Pieza artesanal tejida íntegramente a mano en nuestro taller de La Rambla, Córdoba,
+            con hilos seleccionados por su suavidad, textura y durabilidad.
+          </p>
+
+          <dl class="lightbox__specs">
+            <div>
+              <dt class="label">Colección</dt>
+              <dd id="lightbox-spec-cat"></dd>
+            </div>
+            <div>
+              <dt class="label">Elaboración</dt>
+              <dd>100 % Hecho a mano en España</dd>
+            </div>
+            <div>
+              <dt class="label">Archivo</dt>
+              <dd id="lightbox-spec-pos" class="tabular"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lightbox__actions">
+          <a id="lightbox-enquire" href="/#contacto" class="button lightbox__cta">
+            Consultar por esta pieza
+            <Icon name="arrow-right" size={15} />
+          </a>
+
+          <div class="lightbox__pager">
+            <button type="button" id="lightbox-prev" class="text-link lightbox__nav">
+              <Icon name="arrow-left" size={14} />
+              <span>Pieza anterior</span>
+            </button>
+            <button type="button" id="lightbox-next" class="text-link lightbox__nav">
+              <span>Siguiente pieza</span>
+              <Icon name="arrow-right" size={14} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const root = document.getElementById("collections-archive");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-filter-cat]")];
+    const items = [...root.querySelectorAll<HTMLLIElement>(".archive__item")];
+    const searchInput = root.querySelector<HTMLInputElement>("#archive-search");
+    const statusEl = root.querySelector<HTMLElement>("#archive-status");
+    const emptyEl = root.querySelector<HTMLElement>("#archive-empty");
+    const gridEl = root.querySelector<HTMLElement>("#archive-grid");
+    const resetBtn = root.querySelector<HTMLButtonElement>("#archive-reset");
+
+    const dialog = root.querySelector<HTMLDialogElement>("#piece-lightbox");
+    const closeBtn = root.querySelector<HTMLButtonElement>("#lightbox-close");
+    const prevBtn = root.querySelector<HTMLButtonElement>("#lightbox-prev");
+    const nextBtn = root.querySelector<HTMLButtonElement>("#lightbox-next");
+    const photoPrevBtn = root.querySelector<HTMLButtonElement>("#lightbox-photo-prev");
+    const photoNextBtn = root.querySelector<HTMLButtonElement>("#lightbox-photo-next");
+    const photoCounterEl = root.querySelector<HTMLElement>("#lightbox-photo-counter");
+    const thumbsEl = root.querySelector<HTMLElement>("#lightbox-thumbs");
+    const imgEl = root.querySelector<HTMLImageElement>("#lightbox-img");
+    const catEl = root.querySelector<HTMLElement>("#lightbox-category");
+    const titleEl = root.querySelector<HTMLElement>("#piece-dialog-title");
+    const specCatEl = root.querySelector<HTMLElement>("#lightbox-spec-cat");
+    const specPosEl = root.querySelector<HTMLElement>("#lightbox-spec-pos");
+    const enquireEl = root.querySelector<HTMLAnchorElement>("#lightbox-enquire");
+
+    let activeCategory = "Todas";
+    let query = "";
+    let visibleItems: HTMLLIElement[] = [...items];
+    let currentId: string | null = null;
+    let currentTitle = "";
+    let currentImages: string[] = [];
+    let currentPhotoIdx = 0;
+
+    const validCategories = new Set(tabs.map((t) => t.dataset.filterCat || ""));
+
+    const syncUrl = () => {
+      const url = new URL(window.location.href);
+      if (activeCategory !== "Todas") url.searchParams.set("category", activeCategory);
+      else url.searchParams.delete("category");
+      if (currentId) url.searchParams.set("item", currentId);
+      else url.searchParams.delete("item");
+      window.history.replaceState({}, "", url.pathname + url.search);
+    };
+
+    const applyFilters = (updateUrl = true) => {
+      const q = query.trim().toLowerCase();
+      visibleItems = [];
+
+      for (const item of items) {
+        const cat = item.dataset.category || "";
+        const searchable = item.dataset.search || "";
+        const matchCat = activeCategory === "Todas" || cat === activeCategory;
+        const matchQuery = !q || searchable.includes(q);
+        const visible = matchCat && matchQuery;
+        item.hidden = !visible;
+        if (visible) visibleItems.push(item);
+      }
+
+      for (const tab of tabs) {
+        const isSelected = tab.dataset.filterCat === activeCategory;
+        tab.classList.toggle("is-active", isSelected);
+        tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+      }
+
+      const shown = visibleItems.length;
+      if (statusEl) {
+        statusEl.textContent =
+          activeCategory === "Todas" && !q
+            ? `Mostrando ${shown} de ${items.length} piezas`
+            : `${shown} ${shown === 1 ? "pieza" : "piezas"} en ${activeCategory}${q ? ` · “${query.trim()}”` : ""}`;
+      }
+
+      if (emptyEl && gridEl) {
+        emptyEl.hidden = shown > 0;
+        gridEl.hidden = shown === 0;
+      }
+
+      if (updateUrl) syncUrl();
+    };
+
+    const setPhotoIndex = (idx: number) => {
+      if (currentImages.length === 0) return;
+      currentPhotoIdx = (idx + currentImages.length) % currentImages.length;
+
+      if (imgEl) {
+        imgEl.src = currentImages[currentPhotoIdx];
+        imgEl.alt =
+          currentImages.length > 1
+            ? `${currentTitle} — foto ${currentPhotoIdx + 1} de ${currentImages.length}`
+            : currentTitle;
+      }
+
+      const hasMulti = currentImages.length > 1;
+      if (photoPrevBtn) photoPrevBtn.hidden = !hasMulti;
+      if (photoNextBtn) photoNextBtn.hidden = !hasMulti;
+      if (photoCounterEl) {
+        photoCounterEl.hidden = !hasMulti;
+        photoCounterEl.textContent = `${currentPhotoIdx + 1} / ${currentImages.length}`;
+      }
+
+      if (thumbsEl) {
+        thumbsEl.querySelectorAll<HTMLButtonElement>(".lightbox__thumb").forEach((btn, i) => {
+          const active = i === currentPhotoIdx;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+    };
+
+    const renderThumbs = () => {
+      if (!thumbsEl) return;
+      thumbsEl.innerHTML = "";
+      if (currentImages.length <= 1) {
+        thumbsEl.hidden = true;
+        return;
+      }
+
+      thumbsEl.hidden = false;
+      currentImages.forEach((src, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lightbox__thumb";
+        btn.setAttribute("aria-label", `Ver foto ${i + 1} de ${currentTitle}`);
+        btn.setAttribute("aria-pressed", i === currentPhotoIdx ? "true" : "false");
+        if (i === currentPhotoIdx) btn.classList.add("is-active");
+
+        const thumbImg = document.createElement("img");
+        thumbImg.src = src;
+        thumbImg.alt = "";
+        thumbImg.loading = "lazy";
+        thumbImg.decoding = "async";
+        btn.append(thumbImg);
+
+        btn.addEventListener("click", () => setPhotoIndex(i));
+        thumbsEl.append(btn);
+      });
+    };
+
+    const renderLightboxItem = (item: HTMLLIElement) => {
+      const id = item.dataset.id || "";
+      const title = item.dataset.title || "";
+      const category = item.dataset.category || "";
+      const fallbackImg = item.dataset.img || "";
+      let parsedImages: string[] = [fallbackImg];
+      try {
+        const raw = item.dataset.images ? JSON.parse(item.dataset.images) : null;
+        if (Array.isArray(raw) && raw.length > 0) parsedImages = raw;
+      } catch {
+        parsedImages = [fallbackImg];
+      }
+
+      const pos = visibleItems.indexOf(item);
+      const total = visibleItems.length || items.length;
+
+      currentId = id;
+      currentTitle = title;
+      currentImages = parsedImages;
+      currentPhotoIdx = 0;
+
+      if (catEl) catEl.textContent = category;
+      if (titleEl) titleEl.textContent = title;
+      if (specCatEl) specCatEl.textContent = category;
+      if (specPosEl) {
+        specPosEl.textContent =
+          pos !== -1
+            ? `${String(pos + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`
+            : `01 / ${String(items.length).padStart(2, "0")}`;
+      }
+      if (enquireEl) {
+        enquireEl.href = `/?pieza=${encodeURIComponent(title)}#contacto`;
+      }
+
+      renderThumbs();
+      setPhotoIndex(0);
+      syncUrl();
+    };
+
+    const openPieceById = (id: string) => {
+      const target = items.find((el) => el.dataset.id === id);
+      if (!target || !dialog) return;
+      renderLightboxItem(target);
+      if (!dialog.open) dialog.showModal();
+    };
+
+    const stepPiece = (delta: number) => {
+      if (!currentId || visibleItems.length === 0) return;
+      const idx = visibleItems.findIndex((el) => el.dataset.id === currentId);
+      const base = idx === -1 ? 0 : idx;
+      const next = (base + delta + visibleItems.length) % visibleItems.length;
+      renderLightboxItem(visibleItems[next]);
+    };
+
+    // Eventos de pestañas y búsqueda
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.dataset.filterCat || "Todas";
+        applyFilters(true);
+      });
+    });
+
+    searchInput?.addEventListener("input", () => {
+      query = searchInput.value;
+      applyFilters(false);
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeCategory = "Todas";
+      query = "";
+      if (searchInput) searchInput.value = "";
+      applyFilters(true);
+    });
+
+    // Click en cualquier tarjeta
+    gridEl?.addEventListener("click", (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-open-piece]");
+      const id = trigger?.dataset.openPiece;
+      if (id) openPieceById(id);
+    });
+
+    // Controles del lightbox (pieza y fotos de la pieza)
+    closeBtn?.addEventListener("click", () => dialog?.close());
+    prevBtn?.addEventListener("click", () => stepPiece(-1));
+    nextBtn?.addEventListener("click", () => stepPiece(1));
+    photoPrevBtn?.addEventListener("click", () => setPhotoIndex(currentPhotoIdx - 1));
+    photoNextBtn?.addEventListener("click", () => setPhotoIndex(currentPhotoIdx + 1));
+
+    dialog?.addEventListener("close", () => {
+      currentId = null;
+      syncUrl();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (!dialog?.open) return;
+      if (event.key === "ArrowRight") {
+        if (currentImages.length > 1 && currentPhotoIdx < currentImages.length - 1) {
+          setPhotoIndex(currentPhotoIdx + 1);
+        } else {
+          stepPiece(1);
+        }
+      }
+      if (event.key === "ArrowLeft") {
+        if (currentImages.length > 1 && currentPhotoIdx > 0) {
+          setPhotoIndex(currentPhotoIdx - 1);
+        } else {
+          stepPiece(-1);
+        }
+      }
+    });
+
+    // Fallback Safari para <dialog closedby="any"> (Modern Web Guidance)
+    if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) dialog.close();
+        pressedOutside = false;
+      });
+    }
+
+    // Leer parámetros iniciales (?category=...&item=...)
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get("category");
+    const itemParam = params.get("item");
+    if (catParam && validCategories.has(catParam)) {
+      activeCategory = catParam;
+    }
+    applyFilters(false);
+    if (itemParam) {
+      openPieceById(itemParam);
+    }
+  }
+</script>
+
+<style>
+  .archive {
+    padding-block-end: var(--space-section);
+  }
+
+  .archive__bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+    border-block: var(--border-width) solid var(--color-border);
+    margin-block-end: var(--space-m);
+  }
+
+  .archive__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    align-items: center;
+  }
+
+  .archive__tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0 0 0.45rem;
+    background: transparent;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .archive__tab:hover {
+    color: var(--color-text);
+  }
+
+  .archive__tab.is-active {
+    color: var(--color-accent);
+    border-block-end-color: var(--color-accent);
+    font-weight: var(--weight-bold);
+  }
+
+  .archive__count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+  }
+
+  .archive__tab.is-active .archive__count {
+    opacity: 1;
+  }
+
+  .archive__search-wrap {
+    width: 100%;
+  }
+
+  .archive__search {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font-size: var(--step--1);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .archive__search:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .archive__status {
+    margin-block-end: var(--space-l);
+  }
+
+  .archive__empty {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-l);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  .archive__empty[hidden],
+  .archive__grid[hidden],
+  .archive__item[hidden] {
+    display: none;
+  }
+
+  .archive__empty-title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    margin-block-end: var(--space-2xs);
+  }
+
+  .archive__empty-text {
+    color: var(--color-text-muted);
+    margin-block-end: var(--space-l);
+  }
+
+  /* Cuadrícula Lookbook Editorial */
+  .archive__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--gutter);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .archive__card {
+    display: grid;
+    gap: var(--space-xs);
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    transition: transform var(--duration) var(--ease-out);
+  }
+
+  .archive__card:hover {
+    transform: translateY(-2px);
+  }
+
+  .archive__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: var(--border-width) solid var(--color-border);
+    transition: border-color var(--duration) var(--ease-out);
+  }
+
+  .archive__multi-badge {
+    position: absolute;
+    top: var(--space-2xs);
+    right: var(--space-2xs);
+    padding: 0.25rem 0.55rem;
+    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    border: var(--border-width) solid var(--color-border-strong);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .archive__card:hover .archive__frame {
+    border-color: var(--color-accent);
+  }
+
+  .archive__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    --ratio: 4 / 5;
+  }
+
+  .archive__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding-block-start: var(--space-2xs);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .archive__name {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .archive__card:hover .archive__name {
+    color: var(--color-accent);
+  }
+
+  .archive__cat {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: var(--weight-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* Lightbox modal (<dialog>) — scoped to [open] per Modern Web Guidance */
+  .lightbox {
+    width: min(calc(100% - 1.5rem), 64rem);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border-strong);
+    box-shadow: var(--shadow-raised);
+    overflow: hidden;
+  }
+
+  .lightbox[open] {
+    display: block;
+  }
+
+  .lightbox__layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: var(--space-s);
+    right: var(--space-s);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border-strong);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .lightbox__close:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .lightbox__media-col {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-muted);
+    overflow: hidden;
+  }
+
+  .lightbox__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 17rem;
+    max-height: 46vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--color-surface-muted);
+  }
+
+  .lightbox__img {
+    width: 100%;
+    height: 100%;
+    max-height: 46vh;
+    object-fit: contain;
+  }
+
+  .lightbox__photo-btn {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border-strong);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .lightbox__photo-btn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .lightbox__photo-btn--prev {
+    left: var(--space-s);
+  }
+
+  .lightbox__photo-btn--next {
+    right: var(--space-s);
+  }
+
+  .lightbox__photo-counter {
+    position: absolute;
+    bottom: var(--space-s);
+    left: var(--space-s);
+    padding: 0.25rem 0.6rem;
+    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    border: var(--border-width) solid var(--color-border-strong);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+  }
+
+  .lightbox__photo-btn[hidden],
+  .lightbox__photo-counter[hidden],
+  .lightbox__thumbs[hidden] {
+    display: none;
+  }
+
+  .lightbox__thumbs {
+    display: flex;
+    gap: var(--space-2xs);
+    padding: var(--space-xs) var(--space-s);
+    background: var(--color-background);
+    border-block-start: var(--border-width) solid var(--color-border);
+    overflow-x: auto;
+  }
+
+  :global(.lightbox__thumb) {
+    flex: none;
+    width: 4.25rem;
+    height: 4.25rem;
+    padding: 0;
+    border: 2px solid var(--color-border);
+    background: var(--color-surface-muted);
+    overflow: hidden;
+    opacity: 0.65;
+    transition: opacity var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+
+  :global(.lightbox__thumb:hover) {
+    opacity: 1;
+  }
+
+  :global(.lightbox__thumb.is-active) {
+    opacity: 1;
+    border-color: var(--color-accent);
+  }
+
+  :global(.lightbox__thumb img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lightbox__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    overflow-y: auto;
+  }
+
+  .lightbox__top {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .lightbox__title {
+    font-size: var(--step-3);
+    line-height: 1.08;
+  }
+
+  .lightbox__desc {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .lightbox__specs {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block-start: var(--space-s);
+    border-block-start: var(--border-width) solid var(--color-border);
+    font-size: var(--step--1);
+  }
+
+  .lightbox__specs > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lightbox__actions {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .lightbox__cta {
+    width: 100%;
+  }
+
+  .lightbox__pager {
+    display: flex;
+    justify-content: space-between;
+    padding-block-start: var(--space-xs);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .lightbox__nav {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .archive__bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .archive__search-wrap {
+      width: 17rem;
+      flex-shrink: 0;
+    }
+
+    .archive__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lightbox__layout {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    .lightbox__stage,
+    .lightbox__img {
+      max-height: calc(92vh - 5.5rem);
+      min-height: 26rem;
+    }
+
+    .lightbox__body {
+      padding: var(--space-xl);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .archive__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

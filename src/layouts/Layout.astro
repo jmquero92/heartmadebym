@@ -1,87 +1,88 @@
 ---
-import Footer from '../components/Footer.astro';
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../lib/site";
 
 interface Props {
-	title: string;
+  title: string;
+  description?: string;
+  image?: string;
+  overlayHeader?: boolean;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image = site.shareImage,
+  overlayHeader = false,
+} = Astro.props;
 
-// --- CONFIGURACIÓN SEO Y REDES SOCIALES ---
-// 1. Descripción (Mantenemos la que te gustaba)
-const description = "Piezas únicas de crochet y slow fashion hechas a mano en España. Tejido lento para momentos eternos.";
-
-// 2. Imagen para WhatsApp (Tu logo)
-const socialImageURL = new URL('/logo.webp', Astro.url);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const shareImageURL = new URL(image, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		
-		<title>{title}</title>
-		<meta name="description" content={description} />
+<html lang={site.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
 
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
-		
-		<meta property="og:title" content="Heartmade By M" />
-		
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={socialImageURL} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
 
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={Astro.url} />
-		
-		<meta property="twitter:title" content="Heartmade By M" />
-		
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={socialImageURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImageURL} />
 
-		<!-- SEO JSON-LD -->
-		<script type="application/ld+json">
-		{
-		  "@context": "https://schema.org",
-		  "@type": "LocalBusiness",
-		  "name": "Heartmade By M",
-		  "image": "https://heartmadebym.vercel.app/logo.webp",
-		  "description": "Piezas únicas de crochet y slow fashion hechas a mano en España.",
-		  "address": {
-		    "@type": "PostalAddress",
-		    "addressLocality": "La Rambla",
-		    "addressRegion": "Córdoba",
-		    "addressCountry": "ES"
-		  }
-		}
-		</script>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
-	</head>
-	
-	<body class="bg-[#050505] antialiased">
-		<slot />
-		<Footer />
-	</body>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImageURL} />
+
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Heartmade By M",
+        "image": "https://heartmadebym.vercel.app/logo.webp",
+        "description": "Taller artesanal de ganchillo y crochet hecho a mano en España.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "La Rambla",
+          "addressRegion": "Córdoba",
+          "addressCountry": "ES"
+        }
+      }
+    </script>
+
+    {/* One-time subtle hero entrance animation hook (Caddow) */}
+    <script is:inline>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 800);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moon+Dance&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <Header overlay={overlayHeader} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
-
-<style is:global>
-	html {
-		font-family: 'Montserrat', sans-serif;
-		background-color: #050505;
-		scroll-behavior: smooth;
-		scroll-padding-top: 100px; 
-	}
-	.font-serif {
-		font-family: 'Cormorant Garamond', serif;
-	}
-	body {
-		margin: 0;
-		width: 100%;
-		min-height: 100vh;
-	}
-</style>

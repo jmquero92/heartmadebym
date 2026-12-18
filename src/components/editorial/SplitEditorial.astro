@@ -1,0 +1,102 @@
+---
+// Editorial 6+6 split story adapted from Caddow's SplitEditorial (MIT).
+import Section from "./Section.astro";
+import Actions from "./Actions.astro";
+import Media from "./Media.astro";
+import SectionHeader from "./SectionHeader.astro";
+import type { Link, RatioName, Tone } from "../../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+  eyebrow?: string;
+  heading: string;
+  text?: string;
+  image: string;
+  imageAlt: string;
+  imageSide?: "left" | "right";
+  ratio?: RatioName;
+  cta?: Link;
+  secondaryCta?: Link;
+  level?: number;
+}
+
+const {
+  id = "origen",
+  tone = "muted",
+  eyebrow,
+  heading,
+  text,
+  image,
+  imageAlt,
+  imageSide = "right",
+  ratio = "portrait",
+  cta,
+  secondaryCta,
+  level = 2,
+} = Astro.props;
+
+const headingId = `${id}-heading`;
+---
+
+<Section type="split-editorial" id={id} tone={tone} labelledby={headingId}>
+  <div class:list={["split", `split--${imageSide}`]}>
+    <div class="split__figure frame">
+      <Media src={image} alt={imageAlt} ratio={ratio} class="split__media media--capped" />
+    </div>
+    <div class="split__copy">
+      <SectionHeader
+        eyebrow={eyebrow}
+        heading={heading}
+        text={text}
+        level={level}
+        headingId={headingId}
+        class="split__header"
+      />
+      <Actions cta={cta} secondaryCta={secondaryCta} />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .split {
+    display: grid;
+    gap: var(--space-l) var(--gutter);
+    align-items: center;
+  }
+
+  .split__figure {
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  .split__copy {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: start;
+  }
+
+  .split__copy :global(.split__header) {
+    margin-block-end: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .split__figure,
+    .split__copy {
+      grid-row: 1;
+    }
+
+    .split--left .split__figure,
+    .split--right .split__copy {
+      grid-column: 1 / span 6;
+    }
+
+    .split--left .split__copy,
+    .split--right .split__figure {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

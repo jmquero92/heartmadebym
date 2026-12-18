@@ -1,0 +1,86 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Statement from "../components/editorial/Statement.astro";
+import SplitEditorial from "../components/editorial/SplitEditorial.astro";
+import Quote from "../components/editorial/Quote.astro";
+import Gallery from "../components/editorial/Gallery.astro";
+import Cta from "../components/editorial/Cta.astro";
+---
+
+<Layout
+  title="El Taller & Origen | Heartmade By M"
+  description="Conoce la historia, la filosofía y el proceso artesanal detrás de cada pieza de crochet tejida a mano en Heartmade By M, La Rambla (Córdoba)."
+>
+  <Statement
+    eyebrow="El Taller · La Rambla, Córdoba"
+    heading="Hacer las cosas despacio, *con el corazón*."
+    text="En un mundo acelerado, el ganchillo nos devuelve el ritmo pausado de las manos, la calidez del algodón y la emoción de crear piezas que cuentan una historia."
+    level={1}
+    highlight={false}
+  />
+
+  <SplitEditorial
+    tone="muted"
+    eyebrow="Cómo empezó todo"
+    heading="Un ovillo olvidado y las ganas de *frenar el ritmo*"
+    text={`Todo comenzó con un ovillo olvidado y la necesidad de encontrar un momento de pausa cada día. En Heartmade By M creemos que el verdadero valor de una pieza no está en la producción en serie, sino en las horas de calma dedicadas a darle vida.
+
+Más allá de la técnica, está la emoción: cada detalle, cada cambio de color y cada remate nace de una atención cuidadosa hacia quien lo va a recibir.`}
+    image="/portada.webp"
+    imageAlt="Ovillos de lana y agujas de ganchillo en la mesa del taller"
+    imageSide="left"
+    ratio="portrait"
+  />
+
+  <Quote
+    tone="default"
+    quote="Dicen que la creatividad se multiplica cuando se comparte. Un tándem perfecto entre hilos y cámaras, unidas por la pasión de hacer las cosas con el corazón."
+    name="Heartmade By M"
+    role="Taller de ganchillo · La Rambla, Córdoba"
+    image="/origen.webp"
+    imageAlt="Pollitos de amigurumi tejidos a mano en el taller"
+  />
+
+  <Gallery
+    tone="muted"
+    eyebrow="Cuaderno visual"
+    heading="Instantes *del taller*"
+    text="Un pequeño mosaico de texturas, bisutería tejida, detalles infantiles y lecturas acompañadas de ganchillo."
+    items={[
+      {
+        image: "/pañuelo.webp",
+        imageAlt: "Pañuelo de crochet rosa tejido a mano",
+        href: "/collections?item=200",
+      },
+      {
+        image: "/accesorio11.webp",
+        imageAlt: "Pendientes de crochet dorado sobre piedra",
+        href: "/collections?item=211",
+      },
+      {
+        image: "/bebe23.webp",
+        imageAlt: "Pieza artesanal tejida para bebé",
+        href: "/collections?item=423",
+      },
+      {
+        image: "/marca1.webp",
+        imageAlt: "Marcapáginas floral de ganchillo en libro abierto",
+        href: "/collections?item=501",
+      },
+      {
+        image: "/juguete28.webp",
+        imageAlt: "Dos pollitos amigurumi hechos a mano",
+        href: "/collections?item=328",
+      },
+    ]}
+  />
+
+  <Cta
+    tone="sage"
+    eyebrow="Archivo completo"
+    heading="Descubre las cinco *colecciones*"
+    text="Accesorios, detalles para bebés, amigurumis, marcapáginas y piezas de Navidad, todas elaboradas a mano en España."
+    cta={{ label: "Ver todas las colecciones", href: "/collections" }}
+    secondaryCta={{ label: "Escribir al taller", href: "/#contacto" }}
+  />
+</Layout>

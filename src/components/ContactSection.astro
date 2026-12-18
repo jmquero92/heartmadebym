@@ -1,132 +1,437 @@
 ---
-// ContactSection.astro
+// Editorial 12-column Contact section adapted from Caddow's Contact (MIT)
+// with post-interaction :user-invalid validation and synchronized ARIA errors
+// following Modern Web Guidance best practices.
+import Section from "./editorial/Section.astro";
+import SectionHeader from "./editorial/SectionHeader.astro";
+import { site, type Tone } from "../lib/site";
+
+interface Props {
+  id?: string;
+  tone?: Tone;
+}
+
+const { id = "contacto", tone = "muted" } = Astro.props;
+const headingId = `${id}-heading`;
 ---
 
-<section 
-  id="contacto" 
-  class="relative w-full px-4 py-12 md:py-32 rounded-t-[2rem] md:rounded-t-[3rem] shadow-[0_-10px_40px_rgba(0,0,0,0.1)] z-40 mt-[-2rem] overflow-hidden min-h-[90dvh] flex items-center justify-center bg-[#fafaf9]"
->
-  
-  {/* --- CONTENEDOR PRINCIPAL: LA "TARJETA PREMIUM" --- */}
-  <div class="relative z-10 bg-white w-full max-w-6xl rounded-sm shadow-xl border border-[#2c2420]/5 overflow-hidden flex flex-col-reverse md:flex-row min-h-[600px] animate-fade-in-up">
+<Section type="contact" id={id} tone={tone} labelledby={headingId}>
+  <div class="contact">
+    <div class="contact__info">
+      <SectionHeader
+        eyebrow="Atelier · Encargos"
+        heading="Hablemos de tu *próxima pieza*"
+        text="Si deseas consultar disponibilidad de alguna creación de las colecciones o encargar un detalle personalizado hecho a mano, escríbenos directamente."
+        headingId={headingId}
+        class="contact__header"
+      />
 
-    {/* 1. COLUMNA IZQUIERDA: FORMULARIO (60% ancho) */}
-    <div class="w-full md:w-3/5 p-10 md:p-16 flex flex-col justify-center">
-      
-      <div class="max-w-md mx-auto w-full">
-        <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400 mb-6 flex items-center gap-2">
-          <span class="w-6 h-[1px] bg-rose-300"></span>
-          Atelier
-        </span>
-
-        <h2 class="font-serif text-3xl md:text-5xl text-[#2c2420] italic mb-4 leading-tight">
-          Hablemos
-        </h2>
-        <p class="text-sm text-neutral-500 font-light font-sans mb-10 leading-relaxed">
-          Cada pieza comienza con una idea. Escríbeme para encargos personalizados o dudas sobre la colección.
-        </p>
-
-        {/* Mensaje de Éxito (Oculto por defecto) */}
-        <div id="form-success" class="hidden py-10 text-center bg-[#fafaf9] border border-[#2c2420]/5 rounded-sm">
-          <span class="text-2xl">✨</span>
-          <h3 class="font-serif text-xl text-[#2c2420] italic mt-2">Mensaje enviado</h3>
-          <p class="text-xs text-neutral-500 mt-1">Te responderé en breve.</p>
-          <button id="btn-reset" class="mt-4 text-[10px] uppercase tracking-widest underline text-neutral-400 hover:text-[#2c2420]">
-            Escribir otro
-          </button>
+      <dl class="contact__details">
+        <div>
+          <dt class="label">Correo electrónico</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
         </div>
-
-        {/* Formulario */}
-        <form id="contact-form" class="space-y-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="group">
-              <input type="text" required placeholder="Nombre" class="w-full bg-transparent border-b border-neutral-200 py-2 text-sm text-[#2c2420] placeholder-neutral-400 focus:border-[#2c2420] focus:outline-none transition-colors"/>
-            </div>
-            <div class="group">
-              <input type="email" required placeholder="Email" class="w-full bg-transparent border-b border-neutral-200 py-2 text-sm text-[#2c2420] placeholder-neutral-400 focus:border-[#2c2420] focus:outline-none transition-colors"/>
-            </div>
-          </div>
-          <div class="group">
-            <textarea rows="3" required placeholder="Tu mensaje..." class="w-full bg-transparent border-b border-neutral-200 py-2 text-sm text-[#2c2420] placeholder-neutral-400 focus:border-[#2c2420] focus:outline-none transition-colors resize-none"></textarea>
-          </div>
-          <button type="submit" id="btn-submit" class="pt-4 text-xs uppercase tracking-[0.25em] text-[#2c2420] font-bold hover:text-rose-500 transition-colors flex items-center gap-2">
-            <span id="submit-text">Enviar ahora</span>
-            <span class="text-lg leading-none">→</span>
-          </button>
-        </form>
-
-        {/* Footer interno minimalista */}
-        <div class="mt-12 pt-6 border-t border-neutral-100 flex gap-8 text-[10px] uppercase tracking-widest text-neutral-400">
-           <div>hola@heartmadebym.com</div>
-           <div>@heartmadebym</div>
+        <div>
+          <dt class="label">Instagram</dt>
+          <dd>
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+              {site.instagramHandle}
+            </a>
+          </dd>
         </div>
+        <div>
+          <dt class="label">Ubicación del taller</dt>
+          <dd>{site.address}</dd>
+        </div>
+      </dl>
+
+      <div class="contact__map frame">
+        <iframe
+          title="Mapa de ubicación del taller en La Rambla, Córdoba"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12621.685743625476!2d-4.7456743!3d37.6068249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d22666d3288d3%3A0x40463fd8ca1c720!2s14540%20La%20Rambla%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1709650000000!5m2!1ses!2ses"
+          width="100%"
+          height="240"
+          style="border: 0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
     </div>
 
-    {/* 2. COLUMNA DERECHA: EL MAPA EN COLOR (40% ancho) */}
-    <div class="w-full md:w-2/5 relative min-h-[300px] md:min-h-full border-l border-[#2c2420]/5">
-      
-      <iframe 
-         title="Mapa La Rambla"
-         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12621.685743625476!2d-4.7456743!3d37.6068249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d22666d3288d3%3A0x40463fd8ca1c720!2s14540%20La%20Rambla%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1709650000000!5m2!1ses!2ses"
-         width="100%" 
-         height="100%" 
-         style="border: 0;" 
-         allowfullscreen="" 
-         loading="lazy" 
-         referrerpolicy="no-referrer-when-downgrade"
-         class="absolute inset-0 w-full h-full object-cover"
-      ></iframe>
-
-      {/* Etiqueta flotante "Premium" sobre el mapa */}
-      <div class="absolute top-6 right-6 bg-white px-5 py-3 shadow-lg rounded-sm border-l-2 border-rose-300">
-         <span class="block text-[10px] uppercase tracking-widest text-neutral-400 mb-1">Ubicación</span>
-         <span class="block font-serif text-lg text-[#2c2420] italic leading-none">La Rambla</span>
-         <span class="block text-[10px] text-neutral-500 mt-1">Córdoba, España</span>
+    <div class="contact__form-wrap">
+      <div id="form-success" class="contact__success" hidden tabindex="-1">
+        <p class="eyebrow">Mensaje recibido</p>
+        <h3>Gracias por escribirnos</h3>
+        <p>Hemos recibido tu consulta correctamente. Te responderemos muy pronto desde el taller.</p>
+        <button type="button" id="btn-reset" class="text-link">Enviar otro mensaje</button>
       </div>
 
-    </div>
+      <form id="contact-form" class="contact__form" novalidate>
+        <div class="contact__field">
+          <label class="label" for="contact-name">Nombre</label>
+          <input
+            class="ed-input"
+            type="text"
+            id="contact-name"
+            name="name"
+            required
+            minlength="2"
+            autocomplete="name"
+            placeholder="Tu nombre"
+            aria-invalid="false"
+            data-error="contact-name-error"
+          />
+          <div id="contact-name-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Introduce tu nombre (mínimo 2 caracteres).
+          </div>
+        </div>
 
+        <div class="contact__field">
+          <label class="label" for="contact-email">Correo electrónico</label>
+          <span id="contact-email-hint" class="contact__hint">Formato: nombre@correo.com</span>
+          <input
+            class="ed-input"
+            type="email"
+            id="contact-email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="tu@correo.com"
+            aria-invalid="false"
+            aria-describedby="contact-email-hint"
+            data-error="contact-email-error"
+          />
+          <div id="contact-email-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Introduce un correo válido con el formato nombre@correo.com.
+          </div>
+        </div>
+
+        <div class="contact__field">
+          <label class="label" for="contact-piece">Pieza o colección (opcional)</label>
+          <input
+            class="ed-input"
+            type="text"
+            id="contact-piece"
+            name="piece"
+            placeholder="Ej. Pañuelo rosa, sonajero bebé, amigurumi personalizado..."
+          />
+        </div>
+
+        <div class="contact__field">
+          <label class="label" for="contact-message">Mensaje</label>
+          <textarea
+            class="ed-input ed-textarea"
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            minlength="8"
+            placeholder="Cuéntanos qué pieza te ha gustado o qué idea tienes en mente..."
+            aria-invalid="false"
+            data-error="contact-message-error"
+          ></textarea>
+          <div id="contact-message-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Escribe un mensaje breve (al menos 8 caracteres).
+          </div>
+        </div>
+
+        <div class="contact__submit">
+          <button type="submit" id="btn-submit" class="button">
+            <span id="submit-text">Enviar consulta</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</section>
+</Section>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const successMsg = document.getElementById('form-success');
-  const btnReset = document.getElementById('btn-reset');
-  const btnSubmit = document.getElementById('btn-submit') as HTMLButtonElement;
-  const submitText = document.getElementById('submit-text');
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const successMsg = document.getElementById("form-success");
+  const btnReset = document.getElementById("btn-reset");
+  const btnSubmit = document.getElementById("btn-submit") as HTMLButtonElement | null;
+  const submitText = document.getElementById("submit-text");
+  const pieceInput = document.getElementById("contact-piece") as HTMLInputElement | null;
+
+  if (pieceInput && typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+    const pieceParam = params.get("pieza");
+    if (pieceParam) pieceInput.value = pieceParam;
+  }
 
   if (form && successMsg && btnReset && btnSubmit && submitText) {
-    form.addEventListener('submit', (e) => {
+    const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
+    const dirtyState = new WeakMap<Element, { interacted: boolean; blurred: boolean }>();
+    const flagged = new WeakSet<Element>();
+    const announced = new WeakSet<Element>();
+
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.classList.add("visually-hidden");
+    document.body.append(announcer);
+    let announceTimer: number | undefined;
+    let announcedField: Element | undefined;
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
+    };
+
+    const announceError = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const error = el.dataset.error ? document.getElementById(el.dataset.error) : null;
+      if (!error) return;
+      const label = el.labels?.[0]?.textContent?.trim() ? `${el.labels[0].textContent.trim()}: ` : "";
+      window.clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announcedField = el;
+      announceTimer = window.setTimeout(() => {
+        announcer.textContent = label + (error.textContent || "").replace(/\s+/g, " ").trim();
+      }, 450);
+    };
+
+    const syncField = (el: EventTarget | null, announce = false, forceShow = false) => {
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+      if (!el.dataset.error) return;
+
+      const isInvalid = supportsUserInvalid
+        ? forceShow
+          ? !el.validity.valid
+          : el.matches(":user-invalid")
+        : !el.validity.valid && (forceShow || Boolean(dirtyState.get(el)?.blurred));
+
+      if (!supportsUserInvalid || forceShow) {
+        el.classList.toggle("user-invalid-fallback", isInvalid);
+        el.classList.toggle("user-valid-fallback", !isInvalid && el.value.length > 0);
+      }
+
+      if (isInvalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute("aria-invalid", "true");
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+        el.setAttribute("aria-invalid", "false");
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          window.clearTimeout(announceTimer);
+          announcer.textContent = "";
+        }
+      }
+    };
+
+    form.addEventListener(
+      "blur",
+      (e) => {
+        const target = e.target;
+        if (target instanceof HTMLElement) {
+          const state = dirtyState.get(target) || { interacted: false, blurred: false };
+          state.blurred = true;
+          dirtyState.set(target, state);
+          if (state.interacted) syncField(target, true);
+        }
+      },
+      true
+    );
+
+    form.addEventListener("input", (e) => {
+      const target = e.target;
+      if (target instanceof HTMLElement) {
+        const state = dirtyState.get(target) || { interacted: false, blurred: false };
+        state.interacted = true;
+        dirtyState.set(target, state);
+        if (state.blurred || flagged.has(target)) syncField(target);
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-error]")];
+      let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+
+      for (const field of fields) {
+        dirtyState.set(field, { interacted: true, blurred: true });
+        if (!field.validity.valid) {
+          announced.add(field);
+          syncField(field, false, true);
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          syncField(field, false, false);
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
       btnSubmit.disabled = true;
       submitText.textContent = "Enviando...";
 
-      // Simular envío
-      setTimeout(() => {
-        form.classList.add('hidden');
-        successMsg.classList.remove('hidden');
+      window.setTimeout(() => {
+        form.hidden = true;
+        successMsg.hidden = false;
+        successMsg.focus();
         btnSubmit.disabled = false;
-        submitText.textContent = "Enviar ahora";
-      }, 1500);
+        submitText.textContent = "Enviar consulta";
+      }, 900);
     });
 
-    btnReset.addEventListener('click', () => {
+    btnReset.addEventListener("click", () => {
       form.reset();
-      successMsg.classList.add('hidden');
-      form.classList.remove('hidden');
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-error]").forEach((field) => {
+        dirtyState.delete(field);
+        field.classList.remove("user-invalid-fallback", "user-valid-fallback");
+        field.setAttribute("aria-invalid", "false");
+        linkError(field, false);
+      });
+      successMsg.hidden = true;
+      form.hidden = false;
     });
   }
 </script>
 
 <style>
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
+  .contact {
+    display: grid;
+    gap: var(--space-xl) var(--gutter);
+    align-items: start;
+  }
+
+  .contact__info {
+    display: grid;
+    gap: var(--space-l);
+    align-content: start;
+  }
+
+  .contact__info :global(.contact__header) {
+    margin-block-end: 0;
+  }
+
+  .contact__details {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .contact__details > div {
+    display: grid;
+    gap: 0.2rem;
+    padding-block-start: var(--space-xs);
+    border-block-start: var(--border-width) solid var(--tone-line);
+  }
+
+  .contact__details dd {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__details a {
+    color: var(--tone-text);
+  }
+
+  .contact__details a:hover {
+    color: var(--color-accent);
+  }
+
+  .contact__map {
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  .contact__form-wrap {
+    padding: var(--space-l);
+    background: var(--tone-surface);
+    border: var(--border-width) solid var(--tone-line);
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .contact__field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .contact__hint {
+    font-size: var(--step--2);
+    color: var(--tone-muted);
+  }
+
+  .ed-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--color-background);
+    border: var(--border-width) solid var(--tone-line);
+    color: var(--tone-text);
+    font-size: var(--step--1);
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .ed-input::placeholder {
+    color: color-mix(in srgb, var(--tone-muted) 70%, transparent);
+  }
+
+  .ed-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: var(--tone-surface);
+  }
+
+  .ed-textarea {
+    resize: vertical;
+    min-height: 7.5rem;
+  }
+
+  .contact__submit {
+    padding-block-start: var(--space-2xs);
+  }
+
+  .contact__success {
+    display: grid;
+    gap: var(--space-s);
+    padding: var(--space-l) 0;
+  }
+
+  .contact__success[hidden] {
+    display: none;
+  }
+
+  .contact__success h3 {
+    font-size: var(--step-3);
+  }
+
+  .contact__success p {
+    color: var(--tone-muted);
+  }
+
+  @media (min-width: 60rem) {
+    .contact {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .contact__info {
+      grid-column: 1 / span 6;
+    }
+
+    .contact__form-wrap {
+      grid-column: 7 / -1;
+      padding: var(--space-xl);
+    }
+  }
 </style>
