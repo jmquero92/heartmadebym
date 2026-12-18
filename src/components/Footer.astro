@@ -1,19 +1,31 @@
 ---
 // Editorial footer adapted from Caddow (MIT): poetic tagline, link columns,
 // full-width container-query wordmark, and copyright bar on deep cocoa ground.
-import { navigation, site } from "../lib/site";
+import SnowfallOverlay from "./editorial/SnowfallOverlay.astro";
+import FestiveGarland from "./editorial/FestiveGarland.astro";
+import { christmasMode, navigation, site } from "../lib/site";
 
 const year = new Date().getFullYear();
 const [mailbox, domain] = site.email.split("@");
 ---
 
-<footer class="site-footer tone-inverse">
+<footer class:list={["site-footer tone-inverse", { "site-footer--festive": christmasMode }]}>
+  {
+    christmasMode && (
+      <>
+        <FestiveGarland placement="footer" variant="dark" />
+        <SnowfallOverlay id="footer-snow" density="whisper" variant="dark" />
+      </>
+    )
+  }
   <div class="wrap ed-container">
     <div class="site-footer__main">
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <p class="site-footer__tagline">{site.tagline}</p>
-          <p class="site-footer__origin">{site.footerCredit}</p>
+          <p class="site-footer__origin">
+            {christmasMode ? `Felices fiestas · ${site.footerCredit}` : site.footerCredit}
+          </p>
         </div>
 
         <nav class="site-footer__nav" aria-label="Navegación de pie de página">
@@ -73,15 +85,26 @@ const [mailbox, domain] = site.email.split("@");
 
     <div class="site-footer__base">
       <p>© {year} {site.fullName}. Todos los derechos reservados.</p>
-      <p>
-        Diseñado con cariño por JM Quero <span class="site-footer__heart" aria-hidden="true">♥</span>
-      </p>
+      <div class="site-footer__base-end">
+        {
+          christmasMode && (
+            <button type="button" class="site-footer__snow-btn" data-snow-toggle>
+              Pausar nieve
+            </button>
+          )
+        }
+        <p>
+          Diseñado con cariño por JM Quero <span class="site-footer__heart" aria-hidden="true">♥</span>
+        </p>
+      </div>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    position: relative;
+    overflow: clip;
     display: flex;
     flex-direction: column;
     padding-block: var(--space-section) var(--space-l);
@@ -90,7 +113,13 @@ const [mailbox, domain] = site.email.split("@");
     border-block-start: var(--border-width) solid var(--tone-line);
   }
 
+  .site-footer--festive {
+    padding-block-start: calc(var(--space-section) + 1rem);
+  }
+
   .site-footer > .wrap {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--space-xl);
   }
@@ -199,6 +228,7 @@ const [mailbox, domain] = site.email.split("@");
   .site-footer__base {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-2xs) var(--space-l);
     padding-block-start: var(--space-s);
@@ -208,6 +238,38 @@ const [mailbox, domain] = site.email.split("@");
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--tone-muted);
+  }
+
+  .site-footer__base-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-l);
+  }
+
+  .site-footer__snow-btn {
+    display: none;
+    padding: 0.25rem 0.65rem;
+    background: transparent;
+    border: var(--border-width) solid var(--tone-line);
+    font-family: var(--font-mono);
+    font-size: inherit;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--tone-muted);
+    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer__snow-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  .site-footer__snow-btn:hover {
+    color: var(--brand-mustard);
+    border-color: var(--brand-mustard);
   }
 
   .site-footer__heart {

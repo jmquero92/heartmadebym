@@ -7,7 +7,7 @@ import SectionHeader from "./SectionHeader.astro";
 import Actions from "./Actions.astro";
 import Media from "./Media.astro";
 import SnowfallOverlay from "./SnowfallOverlay.astro";
-import { novedadesGallery, type Tone } from "../../lib/site";
+import { christmasMode, novedadesGallery, type Tone } from "../../lib/site";
 
 interface Props {
   id?: string;
@@ -24,26 +24,70 @@ const snowId = `${id}-snow`;
   id={id}
   tone={tone}
   labelledby={headingId}
-  class="novedades--festive"
+  class:list={[{ "novedades--festive": christmasMode }]}
 >
-  <SnowfallOverlay slot="layer" id={snowId} density="festive" variant="light" />
+  {
+    christmasMode && (
+      <Fragment slot="layer">
+        <SnowfallOverlay id={snowId} density="festive" variant="light" />
+        <svg
+          class="novedades__sprig novedades__sprig--tr"
+          viewBox="0 0 140 140"
+          width="140"
+          height="140"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M138 4 C112 20 88 44 68 78" stroke="#788E49" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M122 18 Q106 8 92 22 Q108 28 122 18 Z" fill="#A9BE6C" />
+          <path d="M104 36 Q120 44 114 60 Q100 50 104 36 Z" fill="#A9BE6C" />
+          <path d="M88 52 Q72 44 64 58 Q78 62 88 52 Z" fill="#C9DA8B" />
+          <circle cx="110" cy="30" r="4" fill="#9D352F" />
+          <circle cx="101" cy="34" r="3.4" fill="#9D352F" />
+          <circle cx="107" cy="40" r="3" fill="#9D352F" />
+          <path d="M52 24 L54 30 L60 32 L54 34 L52 40 L50 34 L44 32 L50 30 Z" fill="#D9A326" />
+        </svg>
+        <svg
+          class="novedades__sprig novedades__sprig--bl"
+          viewBox="0 0 140 140"
+          width="140"
+          height="140"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M2 136 C28 120 52 96 72 62" stroke="#788E49" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M18 122 Q34 132 48 118 Q32 112 18 122 Z" fill="#A9BE6C" />
+          <path d="M36 104 Q20 96 26 80 Q40 90 36 104 Z" fill="#A9BE6C" />
+          <path d="M52 88 Q68 96 76 82 Q62 78 52 88 Z" fill="#C9DA8B" />
+          <circle cx="30" cy="110" r="4" fill="#9D352F" />
+          <circle cx="39" cy="106" r="3.4" fill="#9D352F" />
+          <circle cx="33" cy="100" r="3" fill="#9D352F" />
+          <path d="M88 108 L90 114 L96 116 L90 118 L88 124 L86 118 L80 116 L86 114 Z" fill="#D9A326" />
+        </svg>
+      </Fragment>
+    )
+  }
 
   <div class="novedades__head">
     <SectionHeader
-      eyebrow="Especial Navidad · Recién salidos del taller"
-      heading="Novedades *de Navidad*"
+      eyebrow={
+        christmasMode
+          ? "Especial Navidad · Recién salidos del taller"
+          : "Recién salidos del taller"
+      }
+      heading={christmasMode ? "Novedades *de Navidad*" : "Novedades *de temporada*"}
       headingId={headingId}
       class="novedades__header"
     />
 
     <div class="novedades__controls">
-      <button
-        type="button"
-        class="snow-toggle"
-        data-snow-toggle={snowId}
-      >
-        Pausar nieve
-      </button>
+      {
+        christmasMode && (
+          <button type="button" class="snow-toggle" data-snow-toggle>
+            Pausar nieve
+          </button>
+        )
+      }
       <Actions secondaryCta={{ label: "Ver todas las novedades", href: "/novedades" }} />
     </div>
   </div>
@@ -67,26 +111,32 @@ const snowId = `${id}-snow`;
   </ul>
 </Section>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-snow-toggle]").forEach((btn) => {
-    const targetId = btn.dataset.snowToggle;
-    const layer = targetId ? document.getElementById(targetId) : null;
-    if (!layer) return;
-
-    btn.addEventListener("click", () => {
-      const paused = layer.dataset.snowPaused === "true";
-      const next = !paused;
-      layer.dataset.snowPaused = String(next);
-      btn.textContent = next ? "Activar nieve" : "Pausar nieve";
-    });
-  });
-</script>
-
 <style>
   :global(.section.novedades--festive) {
+    overflow: clip;
     background:
       radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 253, 245, 0.72), transparent 70%),
       linear-gradient(180deg, #ede2cd 0%, var(--tone-bg) 55%, #eae0cb 100%);
+  }
+
+  .novedades__sprig {
+    position: absolute;
+    z-index: 1;
+    width: clamp(88px, 12vw, 148px);
+    height: auto;
+    opacity: 0.78;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .novedades__sprig--tr {
+    top: 0;
+    right: 0;
+  }
+
+  .novedades__sprig--bl {
+    bottom: 0;
+    left: 0;
   }
 
   .novedades__head {

@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { id = "comunidad", tone = "default" } = Astro.props;
-const WIDGET_ID = "B1jU7nif7VvtmawyszjC";
+const WIDGET_ID = "UEgX6tUh8IjeAYROZIFQ";
 const headingId = `${id}-heading`;
 ---
 
@@ -37,13 +37,18 @@ const headingId = `${id}-heading`;
   </div>
 </Section>
 
-<script>
-  if (!document.querySelector('script[src="https://w.behold.so/widget.js"]')) {
-    const script = document.createElement("script");
-    script.type = "module";
-    script.src = "https://w.behold.so/widget.js";
-    document.head.append(script);
-  }
+<script is:inline>
+  (() => {
+    if (window.__bhldScript) return;
+    window.__bhldScript = true;
+    const d = document;
+    const s = d.createElement("script");
+    s.type = "module";
+    s.src = "https://w.behold.so/widget.js";
+    setTimeout(() => {
+      d.head.append(s);
+    }, 0);
+  })();
 </script>
 
 <style>

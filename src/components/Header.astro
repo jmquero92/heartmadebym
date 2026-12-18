@@ -4,7 +4,8 @@
 // contrast scrim (zero gap between header and hero). Below 56rem it folds into
 // a zero-JS accessible <details> menu drawer.
 import Icon from "./editorial/Icon.astro";
-import { isCurrent, navigation, site } from "../lib/site";
+import FestiveGarland from "./editorial/FestiveGarland.astro";
+import { christmasMode, isCurrent, navigation, site } from "../lib/site";
 
 interface Props {
   overlay?: boolean;
@@ -16,23 +17,45 @@ const links = navigation.header;
 const cta = navigation.cta;
 ---
 
-<header class:list={["site-header", { "site-header--overlay on-image": overlay }]}>
+<header
+  class:list={[
+    "site-header",
+    { "site-header--overlay on-image": overlay, "site-header--festive": christmasMode },
+  ]}
+>
+  {christmasMode && <FestiveGarland placement="header" variant={overlay ? "overlay" : "light"} />}
   <div class="ed-container site-header__inner">
     <a class="button skip-link" href="#main">Saltar al contenido</a>
 
     <nav class="site-nav" aria-label="Navegación principal">
       <ul role="list">
         {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                aria-current={isCurrent(link.href, pathname) ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
+          links.map((link) => {
+            const isFestiveLink = christmasMode && link.href === "/novedades";
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={isCurrent(link.href, pathname) ? "page" : undefined}
+                  class:list={[{ "site-nav__festive": isFestiveLink }]}
+                >
+                  {link.label}
+                  {isFestiveLink && (
+                    <svg
+                      class="site-nav__star"
+                      viewBox="0 0 16 16"
+                      width="9"
+                      height="9"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" />
+                    </svg>
+                  )}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
@@ -45,6 +68,24 @@ const cta = navigation.cta;
     >
       <span class="wordmark__main">{site.name}</span>
       <span class="wordmark__sig">{site.signature}</span>
+      {
+        christmasMode && (
+          <svg
+            class="wordmark__holly"
+            viewBox="0 0 28 20"
+            width="24"
+            height="17"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M13 11 Q6 3 1 8 Q6 14 13 11 Z" fill="var(--holly-leaf)" />
+            <path d="M14 11 Q21 3 27 8 Q22 14 14 11 Z" fill="var(--holly-leaf)" />
+            <circle cx="13.5" cy="11.5" r="2.7" fill="var(--holly-berry)" />
+            <circle cx="10.8" cy="14.5" r="2.2" fill="var(--holly-berry)" />
+            <circle cx="16.2" cy="14.5" r="2.2" fill="var(--holly-berry)" />
+          </svg>
+        )
+      }
     </a>
 
     <div class="site-header__end">
@@ -150,6 +191,12 @@ const cta = navigation.cta;
     min-height: var(--header-height);
   }
 
+  .site-header--festive .site-header__inner {
+    padding-block-start: 2.2rem;
+    padding-block-end: 0.9rem;
+    min-height: calc(var(--header-height) + 1.35rem);
+  }
+
   .wordmark {
     justify-self: start;
     display: inline-flex;
@@ -175,6 +222,33 @@ const cta = navigation.cta;
     font-weight: 400;
     color: var(--tone-accent-em, var(--color-accent));
     letter-spacing: 0.01em;
+  }
+
+  .wordmark__holly {
+    align-self: center;
+    margin-inline-start: 0.15rem;
+    --holly-leaf: #7d964b;
+    --holly-berry: #9d352f;
+  }
+
+  .site-header--overlay .wordmark__holly {
+    --holly-leaf: #c9da8b;
+    --holly-berry: #e05a4f;
+  }
+
+  .site-nav a.site-nav__festive {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+  }
+
+  .site-nav__star {
+    color: var(--brand-garnet);
+    flex-shrink: 0;
+  }
+
+  .site-header--overlay .site-nav__star {
+    color: var(--brand-mustard);
   }
 
   .site-nav {

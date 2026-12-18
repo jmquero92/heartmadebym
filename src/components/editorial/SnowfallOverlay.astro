@@ -7,7 +7,7 @@
 // - Puramente decorativo (aria-hidden="true", pointer-events: none) con soporte de pausa WCAG 2.2.2.
 interface Props {
   id?: string;
-  density?: "gentle" | "festive";
+  density?: "whisper" | "gentle" | "festive";
   variant?: "light" | "dark";
   class?: string;
   hidden?: boolean;
@@ -30,6 +30,19 @@ interface Flake {
   opacity: number;
   kind: "crystal" | "dot";
 }
+
+const whisperFlakes: Flake[] = [
+  { left: 6, size: 12, duration: 18, delay: -3.0, drift: 18, opacity: 0.52, kind: "crystal" },
+  { left: 17, size: 5, duration: 15, delay: -8.5, drift: -14, opacity: 0.44, kind: "dot" },
+  { left: 28, size: 13, duration: 20, delay: -13.2, drift: 22, opacity: 0.56, kind: "crystal" },
+  { left: 40, size: 6, duration: 16.5, delay: -5.4, drift: -16, opacity: 0.42, kind: "dot" },
+  { left: 53, size: 11, duration: 19, delay: -11.0, drift: 16, opacity: 0.48, kind: "crystal" },
+  { left: 64, size: 5, duration: 14.5, delay: -2.1, drift: -12, opacity: 0.4, kind: "dot" },
+  { left: 76, size: 14, duration: 21, delay: -15.8, drift: 24, opacity: 0.58, kind: "crystal" },
+  { left: 86, size: 6, duration: 16, delay: -7.2, drift: -18, opacity: 0.45, kind: "dot" },
+  { left: 94, size: 12, duration: 18.5, delay: -10.4, drift: 15, opacity: 0.5, kind: "crystal" },
+  { left: 33, size: 5, duration: 17, delay: -1.6, drift: 12, opacity: 0.38, kind: "dot" },
+];
 
 const baseFlakes: Flake[] = [
   { left: 3, size: 16, duration: 12.5, delay: -2.0, drift: 24, opacity: 0.92, kind: "crystal" },
@@ -58,7 +71,12 @@ const baseFlakes: Flake[] = [
   { left: 71, size: 9, duration: 12.8, delay: -1.8, drift: -18, opacity: 0.8, kind: "dot" },
 ];
 
-const flakes = density === "gentle" ? baseFlakes.slice(0, 16) : baseFlakes;
+const flakes =
+  density === "whisper"
+    ? whisperFlakes
+    : density === "gentle"
+      ? baseFlakes.slice(0, 16)
+      : baseFlakes;
 ---
 
 <div

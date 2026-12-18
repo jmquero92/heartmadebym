@@ -5,6 +5,7 @@ import SectionHeader from "../components/editorial/SectionHeader.astro";
 import CollectionsArchive from "../components/CollectionsArchive.astro";
 import Cta from "../components/editorial/Cta.astro";
 import catalog from "../data/catalog.json";
+import { christmasMode } from "../lib/site";
 ---
 
 <Layout
@@ -28,7 +29,7 @@ import catalog from "../data/catalog.json";
   </Section>
 
   <div class="tone-default collections-wrap">
-    <CollectionsArchive />
+    <CollectionsArchive snowMode={christmasMode ? "navidad" : "never"} />
   </div>
 
   <Cta

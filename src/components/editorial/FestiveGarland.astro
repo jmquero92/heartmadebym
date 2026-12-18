@@ -1,0 +1,166 @@
+---
+// Guirnalda navideña artesanal de línea fina (ramitas de pino, bayas granate y luces cálidas)
+// diseñada con la paleta oficial del manual de marca (#9D352F, #C9DA8B, #FFDB59, #CAA584).
+// Puramente decorativa (aria-hidden, pointer-events: none) y respetuosa con prefers-reduced-motion.
+interface Props {
+  placement?: "header" | "footer";
+  variant?: "overlay" | "light" | "dark";
+}
+
+const { placement = "header", variant = "overlay" } = Astro.props;
+---
+
+<div
+  class:list={["garland", `garland--${placement}`, `garland--${variant}`]}
+  aria-hidden="true"
+>
+  <svg
+    class="garland__svg"
+    viewBox="0 0 1440 42"
+    preserveAspectRatio="xMidYMin slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    {/* Hilo dorado en ondas suaves a lo ancho */}
+    <path
+      class="garland__wire"
+      d="M-20 4 Q 90 22, 180 6 T 360 6 T 540 6 T 720 6 T 900 6 T 1080 6 T 1260 6 T 1460 6"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+
+    {/* Ramitas de pino y acebo en cada nodo */}
+    {[180, 360, 540, 720, 900, 1080, 1260].map((x) => (
+      <g transform={`translate(${x}, 6)`}>
+        {/* Ramitas salvia/pino */}
+        <path
+          class="garland__pine"
+          d="M0 0 C-14 3 -24 9 -32 15 M0 0 C-10 8 -16 15 -20 22 M0 0 C14 3 24 9 32 15 M0 0 C10 8 16 15 20 22"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        {/* Pequeñas hojas */}
+        <path
+          class="garland__leaf"
+          d="M-2 2 Q-14 -1 -20 8 Q-10 10 -2 2 Z M2 2 Q14 -1 20 8 Q10 10 2 2 Z"
+        />
+        {/* Trío de bayas granate (#9D352F) */}
+        <circle class="garland__berry" cx="0" cy="4" r="3.2" />
+        <circle class="garland__berry" cx="-4.2" cy="7.5" r="2.6" />
+        <circle class="garland__berry" cx="4.2" cy="7.5" r="2.6" />
+      </g>
+    ))}
+
+    {/* Luces cálidas / pequeñas estrellas colgantes en los valles de la guirnalda */}
+    {[90, 270, 450, 630, 810, 990, 1170, 1350].map((x, idx) => (
+      <g
+        transform={`translate(${x}, 15)`}
+        class:list={["garland__light", idx % 2 === 0 ? "garland__light--a" : "garland__light--b"]}
+      >
+        <line x1="0" y1="0" x2="0" y2={idx % 2 === 0 ? "11" : "7"} stroke="currentColor" stroke-width="1" opacity="0.65" />
+        {idx % 2 === 0 ? (
+          <path
+            class="garland__star"
+            d="M0 8 L2.1 13.4 L7.5 15.5 L2.1 17.6 L0 23 L-2.1 17.6 L-7.5 15.5 L-2.1 13.4 Z"
+          />
+        ) : (
+          <>
+            <circle class="garland__glow" cx="0" cy="11" r="7" />
+            <circle class="garland__bulb" cx="0" cy="11" r="3.4" />
+          </>
+        )}
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .garland {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 4;
+    height: 42px;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .garland__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Variantes adaptadas a cada fondo de marca */
+  .garland--overlay,
+  .garland--dark {
+    color: rgba(255, 219, 89, 0.72);
+    --pine: #a8be67;
+    --leaf: rgba(201, 218, 139, 0.85);
+    --berry: #c84b43;
+    --bulb: #ffdb59;
+    --glow: rgba(255, 219, 89, 0.28);
+  }
+
+  .garland--light {
+    color: rgba(134, 93, 61, 0.52);
+    --pine: #6d8340;
+    --leaf: rgba(154, 176, 94, 0.88);
+    --berry: #9d352f;
+    --bulb: #d9a426;
+    --glow: rgba(255, 219, 89, 0.42);
+  }
+
+  .garland--header {
+    height: 26px;
+  }
+
+  .garland--footer {
+    height: 44px;
+  }
+
+  .garland__pine {
+    stroke: var(--pine);
+  }
+
+  .garland__leaf {
+    fill: var(--leaf);
+  }
+
+  .garland__berry {
+    fill: var(--berry);
+  }
+
+  .garland__star,
+  .garland__bulb {
+    fill: var(--bulb);
+  }
+
+  .garland__glow {
+    fill: var(--glow);
+  }
+
+  /* Resplandor lento y suave solo con movimiento permitido (nunca parpadeo rápido) */
+  @media (prefers-reduced-motion: no-preference) {
+    .garland__light--a {
+      animation: garland-breathe 5.5s ease-in-out infinite;
+    }
+    .garland__light--b {
+      animation: garland-breathe 5.5s ease-in-out 2.75s infinite;
+    }
+  }
+
+  :global([data-snow-paused="true"]) .garland__light {
+    animation-play-state: paused;
+  }
+
+  @keyframes garland-breathe {
+    0%, 100% {
+      opacity: 0.72;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+</style>

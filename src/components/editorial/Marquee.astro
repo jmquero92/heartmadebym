@@ -2,7 +2,7 @@
 // Pure-CSS accessible marquee band adapted from Caddow (MIT).
 // Stops on hover, focus, or checkbox pause; wraps gracefully under reduced motion.
 import Section from "./Section.astro";
-import type { Tone } from "../../lib/site";
+import { christmasMode, type Tone } from "../../lib/site";
 
 interface Props {
   id?: string;
@@ -14,7 +14,14 @@ const { id = "marquee", tone = "inverse", items } = Astro.props;
 const pauseId = `${id}-pause`;
 ---
 
-<Section type="marquee" id={id} tone={tone} width="full" label={items.join(", ")}>
+<Section
+  type="marquee"
+  id={id}
+  tone={tone}
+  width="full"
+  label={items.join(", ")}
+  class:list={[{ "section--marquee-festive": christmasMode }]}
+>
   <div class="marquee">
     <div class="marquee__track">
       <ul class="marquee__list" role="list">
@@ -72,6 +79,18 @@ const pauseId = `${id}-pause`;
     margin-inline: 1.1em;
     background: var(--brand-mustard);
     transform: rotate(45deg);
+  }
+
+  :global(.section--marquee-festive) .marquee__list li::after {
+    content: "✦";
+    inline-size: auto;
+    block-size: auto;
+    background: transparent;
+    transform: none;
+    color: var(--brand-mustard);
+    font-size: 0.65em;
+    line-height: 1;
+    opacity: 0.92;
   }
 
   .marquee__pause {

@@ -4,7 +4,8 @@
 // and contrast-guaranteed feathered shade behind typography.
 import Section from "./Section.astro";
 import Actions from "./Actions.astro";
-import { inline, paragraphs, type Link, type Tone } from "../../lib/site";
+import SnowfallOverlay from "./SnowfallOverlay.astro";
+import { christmasMode, inline, paragraphs, type Link, type Tone } from "../../lib/site";
 
 interface Props {
   id?: string;
@@ -45,20 +46,26 @@ const headingId = `${id ?? "campaign"}-heading`;
   tone={tone}
   labelledby={headingId}
   enter={enter}
-  class:list={["campaign", `campaign--${size}`]}
+  class:list={["campaign", `campaign--${size}`, { "campaign--festive": christmasMode }]}
 >
-  <img
-    slot="layer"
-    class="campaign__image"
-    src={image}
-    alt={imageAlt}
-    width="1600"
-    height="1200"
-    loading="eager"
-    fetchpriority="high"
-    decoding="sync"
-    style={`--focus: ${focus}`}
-  />
+  <Fragment slot="layer">
+    <img
+      class="campaign__image"
+      src={image}
+      alt={imageAlt}
+      width="1600"
+      height="1200"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      style={`--focus: ${focus}`}
+    />
+    {
+      christmasMode && (
+        <SnowfallOverlay id="hero-snow" density="whisper" variant="dark" class="campaign__snow" />
+      )
+    }
+  </Fragment>
 
   <div class="campaign__copy on-image shade shade--large shade--bottom">
     {eyebrow && <p class="eyebrow campaign__eyebrow">{eyebrow}</p>}
@@ -86,6 +93,10 @@ const headingId = `${id ?? "campaign"}-heading`;
     padding-block: calc(var(--header-height) + var(--space-l)) var(--space-xl);
     overflow: clip;
     background: var(--placeholder-dark);
+  }
+
+  :global(.section.campaign--festive) {
+    padding-block-start: calc(var(--header-height) + 1.5rem + var(--space-l));
   }
 
   :global(.section.campaign--tall) {

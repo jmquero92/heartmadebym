@@ -86,5 +86,38 @@ const shareImageURL = new URL(image, Astro.site ?? Astro.url);
       <slot />
     </main>
     <Footer />
+    <script>
+      (() => {
+        const KEY = "hm-snow-paused";
+        const readPaused = () => {
+          try {
+            return sessionStorage.getItem(KEY) === "true";
+          } catch {
+            return false;
+          }
+        };
+        const applyState = (paused: boolean) => {
+          document.documentElement.dataset.snowPaused = String(paused);
+          document.querySelectorAll<HTMLButtonElement>("[data-snow-toggle]").forEach((btn) => {
+            btn.textContent = paused ? "Activar nieve" : "Pausar nieve";
+          });
+        };
+
+        let paused = readPaused();
+        applyState(paused);
+
+        document.addEventListener("click", (event) => {
+          const btn = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-snow-toggle]");
+          if (!btn) return;
+          paused = !paused;
+          try {
+            sessionStorage.setItem(KEY, String(paused));
+          } catch {
+            // ignore storage errors
+          }
+          applyState(paused);
+        });
+      })();
+    </script>
   </body>
 </html>

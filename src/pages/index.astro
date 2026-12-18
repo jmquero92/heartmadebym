@@ -8,9 +8,29 @@ import Marquee from "../components/editorial/Marquee.astro";
 import Chapters from "../components/editorial/Chapters.astro";
 import SplitEditorial from "../components/editorial/SplitEditorial.astro";
 import Cta from "../components/editorial/Cta.astro";
+import FestiveDivider from "../components/editorial/FestiveDivider.astro";
 import InstagramSection from "../components/InstagramSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import catalog from "../data/catalog.json";
+import { christmasMode } from "../lib/site";
+
+const marqueeItems = christmasMode
+  ? [
+      "Especial Navidad",
+      "Belenes hechos a mano",
+      "Punto a punto",
+      "Regalos irrepetibles",
+      "Algodón e hilos seleccionados",
+      "La Rambla, Córdoba",
+    ]
+  : [
+      "Hecho a mano en España",
+      "Punto a punto",
+      "Algodón e hilos seleccionados",
+      "Piezas irrepetibles",
+      "La Rambla, Córdoba",
+      "Artesanía lenta",
+    ];
 ---
 
 <Layout
@@ -19,7 +39,11 @@ import catalog from "../data/catalog.json";
 >
   {/* 1. CAMPAIGN HERO FULL-BLEED (Sin huecos bajo el menú) */}
   <CampaignHero
-    eyebrow="Taller Artesanal · La Rambla, Córdoba"
+    eyebrow={
+      christmasMode
+        ? "Especial Navidad · Taller Artesanal · La Rambla, Córdoba"
+        : "Taller Artesanal · La Rambla, Córdoba"
+    }
     heading="Tejido a mano, *con calma*."
     text="Accesorios, detalles para bebés, amigurumis y piezas irrepetibles elaboradas punto a punto en nuestro taller."
     cta={{ label: "Ver colecciones", href: "/collections" }}
@@ -42,6 +66,8 @@ import catalog from "../data/catalog.json";
     highlight={true}
   />
 
+  {christmasMode && <FestiveDivider tone="default" />}
+
   {/* 3. NOVEDADES — FOTOGRAFÍAS HORIZONTALES LIMPIAS SIN TÍTULOS */}
   <NovedadesEditorial id="novedades" tone="muted" />
 
@@ -49,17 +75,7 @@ import catalog from "../data/catalog.json";
   <CollectionsShowcase id="colecciones" tone="default" />
 
   {/* 5. CINTA EDITORIAL ACCESIBLE */}
-  <Marquee
-    tone="inverse"
-    items={[
-      "Hecho a mano en España",
-      "Punto a punto",
-      "Algodón e hilos seleccionados",
-      "Piezas irrepetibles",
-      "La Rambla, Córdoba",
-      "Artesanía lenta",
-    ]}
-  />
+  <Marquee tone="inverse" items={marqueeItems} />
 
   {/* 6. CÓMO NACE CADA PIEZA (3 CAPÍTULOS CON TEXTO STICKY) */}
   <Chapters
@@ -116,11 +132,16 @@ Dicen que la creatividad se multiplica cuando se comparte. De la mano de mi gran
     text="Explora el catálogo completo de nuestras cinco colecciones o escríbenos para encargar un detalle personalizado para ti o para regalar."
     cta={{ label: "Explorar las colecciones", href: "/collections" }}
     secondaryCta={{ label: "Consultar un encargo", href: "/#contacto" }}
-    image="/belen1.webp"
-    imageAlt="Nacimiento navideño tejido artesanalmente a ganchillo sobre base de madera"
+    image={christmasMode ? "/navidad5.webp" : "/belen1.webp"}
+    imageAlt={
+      christmasMode
+        ? "Trío de Reyes Magos artesanales tejidos a mano en crochet junto al portal de Belén"
+        : "Nacimiento navideño tejido artesanalmente a ganchillo sobre base de madera"
+    }
   />
 
   {/* 9. COMUNIDAD INSTAGRAM */}
+  {christmasMode && <FestiveDivider tone="default" />}
   <InstagramSection id="comunidad" tone="default" />
 
   {/* 10. CONTACTO Y MAPA DEL TALLER */}

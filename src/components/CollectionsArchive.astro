@@ -101,6 +101,7 @@ for (const cat of categories.slice(1)) {
           type="button"
           class="archive__snow-toggle"
           id="archive-snow-toggle"
+          data-snow-toggle
           hidden={snowMode !== "always"}
         >
           Pausar nieve
@@ -284,7 +285,6 @@ for (const cat of categories.slice(1)) {
     const snowMode = shell?.dataset.snowMode || "navidad";
     const snowLayer = shell?.querySelector<HTMLElement>("#archive-snow");
     const snowToggleBtn = root.querySelector<HTMLButtonElement>("#archive-snow-toggle");
-    let snowPaused = false;
 
     const syncSnow = () => {
       if (!snowLayer) return;
@@ -294,17 +294,8 @@ for (const cat of categories.slice(1)) {
       shell?.classList.toggle("archive-shell--snowy", shouldShow);
       if (snowToggleBtn) {
         snowToggleBtn.hidden = !shouldShow;
-        snowToggleBtn.textContent = snowPaused ? "Activar nieve" : "Pausar nieve";
       }
-      document.querySelectorAll<HTMLElement>("[data-snowfall]").forEach((el) => {
-        el.dataset.snowPaused = String(snowPaused);
-      });
     };
-
-    snowToggleBtn?.addEventListener("click", () => {
-      snowPaused = !snowPaused;
-      syncSnow();
-    });
 
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-filter-cat]")];
     const items = [...root.querySelectorAll<HTMLLIElement>(".archive__item")];

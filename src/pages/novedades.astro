@@ -6,6 +6,7 @@ import SnowfallOverlay from "../components/editorial/SnowfallOverlay.astro";
 import CollectionsArchive from "../components/CollectionsArchive.astro";
 import Cta from "../components/editorial/Cta.astro";
 import catalog from "../data/catalog.json";
+import { christmasMode } from "../lib/site";
 
 interface Product {
   id: number;
@@ -41,12 +42,20 @@ const novedadesCategories = [
     type="novedades-intro"
     tone="muted"
     labelledby="novedades-page-heading"
-    class="novedades-page-intro"
+    class:list={["novedades-page-intro", { "novedades-page-intro--festive": christmasMode }]}
   >
-    <SnowfallOverlay slot="layer" id="novedades-intro-snow" density="gentle" variant="light" />
+    {
+      christmasMode && (
+        <SnowfallOverlay slot="layer" id="novedades-intro-snow" density="gentle" variant="light" />
+      )
+    }
 
     <SectionHeader
-      eyebrow={`Especial Navidad · ${orderedNew.length} piezas recién llegadas`}
+      eyebrow={
+        christmasMode
+          ? `Especial Navidad · ${orderedNew.length} piezas recién llegadas`
+          : `Recién llegadas · ${orderedNew.length} piezas`
+      }
       heading="Novedades *de temporada*"
       text="Belenes tejidos punto a punto, Reyes Magos artesanales y adornos para el árbol protagonizan nuestras últimas creaciones, junto a nuevos amigurumis, accesorios y detalles para bebés."
       level={1}
@@ -59,7 +68,7 @@ const novedadesCategories = [
     <CollectionsArchive
       products={orderedNew}
       categories={novedadesCategories}
-      snowMode="always"
+      snowMode={christmasMode ? "always" : "never"}
     />
   </div>
 

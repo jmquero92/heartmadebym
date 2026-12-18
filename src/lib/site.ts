@@ -3,6 +3,10 @@
 
 export type Tone = "default" | "muted" | "sage" | "inverse" | "accent";
 
+// Interruptor único de decoración navideña sutil en toda la web.
+// Cambia a `false` tras las fiestas para volver al aspecto habitual al instante.
+export const christmasMode = true;
+
 export interface Link {
   label: string;
   href: string;
