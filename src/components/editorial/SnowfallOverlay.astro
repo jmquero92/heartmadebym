@@ -1,0 +1,192 @@
+---
+// Efecto editorial y accesible de copos de nieve cayendo suavemente dentro de una sección.
+// Sigue Modern Web Guidance (motion):
+// - Solo anima propiedades de compositor (transform + opacity).
+// - Movimiento opt-in dentro de @media (prefers-reduced-motion: no-preference).
+// - Recortado exactamente a su sección (overflow: clip) con velocidad uniforme (sticky 100svh).
+// - Puramente decorativo (aria-hidden="true", pointer-events: none) con soporte de pausa WCAG 2.2.2.
+interface Props {
+  id?: string;
+  density?: "gentle" | "festive";
+  variant?: "light" | "dark";
+  class?: string;
+  hidden?: boolean;
+}
+
+const {
+  id = "snowfall",
+  density = "festive",
+  variant = "light",
+  class: className,
+  hidden = false,
+} = Astro.props;
+
+interface Flake {
+  left: number;
+  size: number;
+  duration: number;
+  delay: number;
+  drift: number;
+  opacity: number;
+  kind: "crystal" | "dot";
+}
+
+const baseFlakes: Flake[] = [
+  { left: 3, size: 16, duration: 12.5, delay: -2.0, drift: 24, opacity: 0.92, kind: "crystal" },
+  { left: 8, size: 7, duration: 9.8, delay: -6.5, drift: -16, opacity: 0.78, kind: "dot" },
+  { left: 13, size: 19, duration: 14.8, delay: -9.2, drift: 28, opacity: 0.95, kind: "crystal" },
+  { left: 19, size: 8, duration: 11.2, delay: -1.4, drift: -20, opacity: 0.76, kind: "dot" },
+  { left: 24, size: 14, duration: 13.6, delay: -11.0, drift: 18, opacity: 0.88, kind: "crystal" },
+  { left: 30, size: 6, duration: 9.2, delay: -4.1, drift: -14, opacity: 0.72, kind: "dot" },
+  { left: 35, size: 20, duration: 15.8, delay: -7.8, drift: 30, opacity: 0.95, kind: "crystal" },
+  { left: 41, size: 8, duration: 11.8, delay: -3.2, drift: -22, opacity: 0.8, kind: "dot" },
+  { left: 46, size: 15, duration: 13.2, delay: -10.5, drift: 20, opacity: 0.9, kind: "crystal" },
+  { left: 52, size: 7, duration: 10.4, delay: -5.6, drift: -18, opacity: 0.76, kind: "dot" },
+  { left: 57, size: 18, duration: 15.0, delay: -0.9, drift: 26, opacity: 0.92, kind: "crystal" },
+  { left: 63, size: 9, duration: 10.8, delay: -8.3, drift: -24, opacity: 0.82, kind: "dot" },
+  { left: 68, size: 15, duration: 14.0, delay: -4.8, drift: 22, opacity: 0.88, kind: "crystal" },
+  { left: 74, size: 6, duration: 9.6, delay: -12.1, drift: -15, opacity: 0.72, kind: "dot" },
+  { left: 79, size: 19, duration: 15.4, delay: -6.0, drift: 28, opacity: 0.95, kind: "crystal" },
+  { left: 85, size: 8, duration: 11.5, delay: -2.7, drift: -19, opacity: 0.78, kind: "dot" },
+  { left: 90, size: 16, duration: 13.4, delay: -9.6, drift: 20, opacity: 0.9, kind: "crystal" },
+  { left: 95, size: 7, duration: 10.0, delay: -7.1, drift: -16, opacity: 0.76, kind: "dot" },
+  { left: 16, size: 13, duration: 16.2, delay: -13.4, drift: -24, opacity: 0.84, kind: "crystal" },
+  { left: 38, size: 14, duration: 14.6, delay: -14.2, drift: 24, opacity: 0.86, kind: "crystal" },
+  { left: 60, size: 13, duration: 16.0, delay: -3.9, drift: -22, opacity: 0.84, kind: "crystal" },
+  { left: 82, size: 14, duration: 14.2, delay: -11.7, drift: 25, opacity: 0.88, kind: "crystal" },
+  { left: 27, size: 9, duration: 12.2, delay: -8.9, drift: 16, opacity: 0.8, kind: "dot" },
+  { left: 71, size: 9, duration: 12.8, delay: -1.8, drift: -18, opacity: 0.8, kind: "dot" },
+];
+
+const flakes = density === "gentle" ? baseFlakes.slice(0, 16) : baseFlakes;
+---
+
+<div
+  id={id}
+  class:list={["snowfall", `snowfall--${variant}`, className]}
+  aria-hidden="true"
+  data-snowfall
+  hidden={hidden}
+>
+  <div class="snowfall__stage">
+    {
+      flakes.map((flake) => (
+        <span
+          class:list={["snowfall__flake", `snowfall__flake--${flake.kind}`]}
+          style={`--x: ${flake.left}%; --size: ${flake.size}px; --dur: ${flake.duration}s; --delay: ${flake.delay}s; --drift: ${flake.drift}px; --alpha: ${flake.opacity};`}
+        >
+          {flake.kind === "crystal" ? (
+            <svg
+              viewBox="0 0 24 24"
+              width={flake.size}
+              height={flake.size}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+              <path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M4.5 9.5 7 12l-2.5 2.5M19.5 9.5 17 12l2.5 2.5" />
+            </svg>
+          ) : (
+            <span class="snowfall__dot" />
+          )}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .snowfall {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .snowfall[hidden] {
+    display: none;
+  }
+
+  .snowfall__stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    max-height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .snowfall--light {
+    --flake-color: #ffffff;
+    --flake-shadow: 0 1px 5px rgba(59, 38, 22, 0.34), 0 0 2px rgba(134, 93, 61, 0.28);
+  }
+
+  .snowfall--dark {
+    --flake-color: #fffdf5;
+    --flake-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  .snowfall__flake {
+    position: absolute;
+    top: -2rem;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    display: grid;
+    place-items: center;
+    color: var(--flake-color);
+    opacity: 0;
+    filter: drop-shadow(var(--flake-shadow));
+    will-change: transform, opacity;
+  }
+
+  .snowfall__dot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--flake-color);
+    box-shadow: var(--flake-shadow);
+  }
+
+  /* Opt-in de movimiento según Modern Web Guidance (motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    .snowfall__flake {
+      animation: snowfall-fall var(--dur) linear var(--delay) infinite;
+    }
+  }
+
+  /* Pausa accesible (WCAG 2.2.2) */
+  :global([data-snow-paused="true"]) .snowfall__flake,
+  .snowfall[data-snow-paused="true"] .snowfall__flake {
+    animation-play-state: paused;
+    opacity: 0;
+    transition: opacity 220ms ease-out;
+  }
+
+  @keyframes snowfall-fall {
+    0% {
+      transform: translate3d(0, -5svh, 0) rotate(0deg);
+      opacity: 0;
+    }
+    8% {
+      opacity: var(--alpha);
+    }
+    50% {
+      transform: translate3d(var(--drift), 52svh, 0) rotate(145deg);
+      opacity: var(--alpha);
+    }
+    90% {
+      opacity: var(--alpha);
+    }
+    100% {
+      transform: translate3d(calc(var(--drift) * -0.5), 108svh, 0) rotate(300deg);
+      opacity: 0;
+    }
+  }
+</style>

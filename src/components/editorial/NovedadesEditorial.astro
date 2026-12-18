@@ -1,11 +1,12 @@
 ---
-// Horizontal editorial showcase of recent workshop pieces:
-// Large clean 4:3 landscape photographs with zero titles over the photos,
-// linking straight to the full piece view in /collections.
+// Sección Novedades en portada: protagonismo navideño en 4 fotografías grandes
+// horizontales (4:3) limpias sin texto encima, con efecto editorial de copos de nieve
+// y control accesible de pausa (WCAG 2.2.2 · Modern Web Guidance).
 import Section from "./Section.astro";
 import SectionHeader from "./SectionHeader.astro";
 import Actions from "./Actions.astro";
 import Media from "./Media.astro";
+import SnowfallOverlay from "./SnowfallOverlay.astro";
 import { novedadesGallery, type Tone } from "../../lib/site";
 
 interface Props {
@@ -15,17 +16,36 @@ interface Props {
 
 const { id = "novedades", tone = "muted" } = Astro.props;
 const headingId = `${id}-heading`;
+const snowId = `${id}-snow`;
 ---
 
-<Section type="novedades" id={id} tone={tone} labelledby={headingId}>
+<Section
+  type="novedades"
+  id={id}
+  tone={tone}
+  labelledby={headingId}
+  class="novedades--festive"
+>
+  <SnowfallOverlay slot="layer" id={snowId} density="festive" variant="light" />
+
   <div class="novedades__head">
     <SectionHeader
-      eyebrow="Recién salidos del taller"
-      heading="Novedades *de temporada*"
+      eyebrow="Especial Navidad · Recién salidos del taller"
+      heading="Novedades *de Navidad*"
       headingId={headingId}
       class="novedades__header"
     />
-    <Actions secondaryCta={{ label: "Ver archivo completo", href: "/collections" }} />
+
+    <div class="novedades__controls">
+      <button
+        type="button"
+        class="snow-toggle"
+        data-snow-toggle={snowId}
+      >
+        Pausar nieve
+      </button>
+      <Actions secondaryCta={{ label: "Ver todas las novedades", href: "/novedades" }} />
+    </div>
   </div>
 
   <ul class="novedades__grid" role="list">
@@ -33,12 +53,12 @@ const headingId = `${id}-heading`;
       novedadesGallery.map((item) => (
         <li class="reveal-on-scroll">
           <a
-            href={`/collections?item=${item.id}`}
+            href={`/novedades?item=${item.id}`}
             class="novedades__card"
             aria-label={item.alt}
           >
             <div class="frame novedades__frame">
-              <Media src={item.img} alt={item.alt} ratio="landscape" />
+              <Media src={item.img} alt={item.alt} ratio="landscape" focus={item.focus} />
             </div>
           </a>
         </li>
@@ -47,7 +67,28 @@ const headingId = `${id}-heading`;
   </ul>
 </Section>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-snow-toggle]").forEach((btn) => {
+    const targetId = btn.dataset.snowToggle;
+    const layer = targetId ? document.getElementById(targetId) : null;
+    if (!layer) return;
+
+    btn.addEventListener("click", () => {
+      const paused = layer.dataset.snowPaused === "true";
+      const next = !paused;
+      layer.dataset.snowPaused = String(next);
+      btn.textContent = next ? "Activar nieve" : "Pausar nieve";
+    });
+  });
+</script>
+
 <style>
+  :global(.section.novedades--festive) {
+    background:
+      radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 253, 245, 0.72), transparent 70%),
+      linear-gradient(180deg, #ede2cd 0%, var(--tone-bg) 55%, #eae0cb 100%);
+  }
+
   .novedades__head {
     display: flex;
     flex-wrap: wrap;
@@ -59,6 +100,40 @@ const headingId = `${id}-heading`;
 
   .novedades__head :global(.novedades__header) {
     margin-block-end: 0;
+  }
+
+  .novedades__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .snow-toggle {
+    display: none;
+    padding: 0.35rem 0.75rem;
+    background: rgba(255, 253, 245, 0.75);
+    border: var(--border-width) solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snow-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+  }
+
+  .snow-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .novedades__grid {

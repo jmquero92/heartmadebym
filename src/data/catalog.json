@@ -232,6 +232,46 @@
     "img": "/accesorio48.webp"
   },
   {
+    "id": 249,
+    "title": "Accesorio 49",
+    "category": "Accesorios",
+    "img": "/accesorio49.webp",
+    "isNew": true
+  },
+  {
+    "id": 250,
+    "title": "Accesorio 50",
+    "category": "Accesorios",
+    "img": "/accesorio50.webp",
+    "isNew": true
+  },
+  {
+    "id": 251,
+    "title": "Accesorio 51",
+    "category": "Accesorios",
+    "img": "/accesorio51.webp",
+    "isNew": true
+  },
+  {
+    "id": 252,
+    "title": "Accesorio 52",
+    "category": "Accesorios",
+    "img": "/accesorio52.webp",
+    "images": [
+      "/accesorio52.webp",
+      "/accesorio52_2.webp",
+      "/accesorio52_3.webp"
+    ],
+    "isNew": true
+  },
+  {
+    "id": 253,
+    "title": "Accesorio 53",
+    "category": "Accesorios",
+    "img": "/accesorio53.webp",
+    "isNew": true
+  },
+  {
     "id": 301,
     "title": "Amigurumi 1",
     "category": "Amigurumi",
@@ -412,6 +452,31 @@
     "img": "/juguete32.webp"
   },
   {
+    "id": 333,
+    "title": "Amigurumi 33",
+    "category": "Amigurumi",
+    "img": "/juguete33.webp",
+    "images": [
+      "/juguete33.webp",
+      "/juguete33_2.webp",
+      "/juguete33_3.webp",
+      "/juguete33_4.webp",
+      "/juguete33_5.webp"
+    ],
+    "isNew": true
+  },
+  {
+    "id": 334,
+    "title": "Amigurumi 34",
+    "category": "Amigurumi",
+    "img": "/juguete34.webp",
+    "images": [
+      "/juguete34.webp",
+      "/juguete34_2.webp"
+    ],
+    "isNew": true
+  },
+  {
     "id": 501,
     "title": "Marcapáginas 1",
     "category": "Marcapáginas",
@@ -470,6 +535,55 @@
     "title": "Marcapáginas 16",
     "category": "Marcapáginas",
     "img": "/marca16.webp"
+  },
+  {
+    "id": 1011,
+    "title": "Portal de Belén con Casita",
+    "category": "Navidad",
+    "img": "/navidad1.webp",
+    "isNew": true
+  },
+  {
+    "id": 1012,
+    "title": "Nacimiento Sagrada Familia I",
+    "category": "Navidad",
+    "img": "/navidad2.webp",
+    "isNew": true
+  },
+  {
+    "id": 1013,
+    "title": "Nacimiento Sagrada Familia II",
+    "category": "Navidad",
+    "img": "/navidad3.webp",
+    "isNew": true
+  },
+  {
+    "id": 1014,
+    "title": "Belén Completo con Reyes Magos",
+    "category": "Navidad",
+    "img": "/navidad4.webp",
+    "isNew": true
+  },
+  {
+    "id": 1015,
+    "title": "Reyes Magos Artesanales",
+    "category": "Navidad",
+    "img": "/navidad5.webp",
+    "isNew": true
+  },
+  {
+    "id": 1016,
+    "title": "Reyes Magos y Portal",
+    "category": "Navidad",
+    "img": "/navidad6.webp",
+    "isNew": true
+  },
+  {
+    "id": 1017,
+    "title": "Bolas de Navidad Artesanales",
+    "category": "Navidad",
+    "img": "/navidad7.webp",
+    "isNew": true
   },
   {
     "id": 100,
@@ -614,5 +728,12 @@
     "title": "Juguete Bebé 24",
     "category": "Para Bebés",
     "img": "/bebe24.webp"
+  },
+  {
+    "id": 425,
+    "title": "Juguete Bebé 25",
+    "category": "Para Bebés",
+    "img": "/bebe25.webp",
+    "isNew": true
   }
 ]

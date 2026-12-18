@@ -28,8 +28,8 @@ export const site = {
 export const navigation = {
   header: [
     { label: "Colecciones", href: "/collections" },
+    { label: "Novedades", href: "/novedades" },
     { label: "El Taller", href: "/atelier" },
-    { label: "Novedades", href: "/#novedades" },
     { label: "Instagram", href: "/#comunidad" },
   ] as Link[],
   cta: { label: "Contacto", href: "/#contacto" } as Link,
@@ -39,8 +39,8 @@ export const navigation = {
       links: [
         { label: "Inicio", href: "/" },
         { label: "Todas las Colecciones", href: "/collections" },
+        { label: "Novedades de Navidad", href: "/novedades" },
         { label: "El Taller & Origen", href: "/atelier" },
-        { label: "Novedades", href: "/#novedades" },
       ],
     },
     {
@@ -102,33 +102,37 @@ export const featuredCollections: CollectionMeta[] = [
     slug: "navidad",
     category: "Navidad",
     number: "05",
-    subtitle: "Belenes artesanales, adornos y decoración invernal",
-    cover: "/belen1.webp",
-    coverAlt: "Nacimiento de Navidad tejido a mano en crochet sobre madera",
+    subtitle: "Belenes artesanales, Reyes Magos y adornos navideños",
+    cover: "/navidad4.webp",
+    coverAlt: "Belén artesanal completo con Reyes Magos y portal tejido a mano en crochet",
   },
 ];
 
-// Cuatro fotografías horizontales reales para la sección Novedades (sin texto sobre las imágenes)
+// Cuatro fotografías protagonistas de Navidad para la sección Novedades en portada (sin texto sobre las imágenes)
 export const novedadesGallery = [
   {
-    id: 208,
-    img: "/accesorio8.webp",
-    alt: "Gargantilla artesanal calada en hilo metálico bronce sobre lino natural",
+    id: 1014,
+    img: "/navidad4.webp",
+    alt: "Belén completo tejido a mano en crochet con casita, estrella dorada y Reyes Magos",
+    focus: "50% 62%",
   },
   {
-    id: 418,
-    img: "/bebe18.webp",
-    alt: "Conjunto artesanal para bebé de sonajero conejo en madera y chupetero",
+    id: 1015,
+    img: "/navidad5.webp",
+    alt: "Trío de Reyes Magos artesanales de crochet con coronas doradas junto al portal",
+    focus: "50% 52%",
   },
   {
-    id: 310,
-    img: "/juguete10.webp",
-    alt: "Conejito amigurumi blanco con peto granate y conjunto de girasol",
+    id: 1011,
+    img: "/navidad1.webp",
+    alt: "Portal de Belén artesanal con Sagrada Familia en casita blanca y estrella",
+    focus: "50% 58%",
   },
   {
-    id: 402,
-    img: "/chupetero2.webp",
-    alt: "Chupeteros artesanales tejidos a mano con madera natural",
+    id: 1017,
+    img: "/navidad7.webp",
+    alt: "Bolas transparentes de árbol de Navidad con mini figuras tejidas a mano en ganchillo",
+    focus: "50% 48%",
   },
 ];
 

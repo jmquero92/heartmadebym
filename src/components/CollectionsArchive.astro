@@ -1,26 +1,61 @@
 ---
 // Archivo interactivo 100 % Astro + JS nativo (cero hidratación React).
-// Filtrado instantáneo por categoría y búsqueda, parámetros URL (?category=, ?item=)
-// y lightbox editorial nativo con <dialog closedby="any">.
+// Filtrado instantáneo por categoría y búsqueda, parámetros URL (?category=, ?item=),
+// lightbox editorial nativo con <dialog closedby="any"> y nieve opcional para Novedades / Navidad.
 import allProducts from "../data/catalog.json";
 import Icon from "./editorial/Icon.astro";
+import SnowfallOverlay from "./editorial/SnowfallOverlay.astro";
 
-const categories = [
-  "Todas",
-  "Accesorios",
-  "Para Bebés",
-  "Amigurumi",
-  "Marcapáginas",
-  "Navidad",
-];
+interface Product {
+  id: number;
+  title: string;
+  category: string;
+  img: string;
+  images?: string[];
+  isNew?: boolean;
+}
 
-const categoryCounts: Record<string, number> = { Todas: allProducts.length };
+interface Props {
+  products?: Product[];
+  categories?: string[];
+  snowMode?: "navidad" | "always" | "never";
+}
+
+const {
+  products = allProducts as Product[],
+  categories = [
+    "Todas",
+    "Accesorios",
+    "Para Bebés",
+    "Amigurumi",
+    "Marcapáginas",
+    "Navidad",
+  ],
+  snowMode = "navidad",
+} = Astro.props;
+
+const categoryCounts: Record<string, number> = { Todas: products.length };
 for (const cat of categories.slice(1)) {
-  categoryCounts[cat] = allProducts.filter((p) => p.category === cat).length;
+  categoryCounts[cat] = products.filter((p) => p.category === cat).length;
 }
 ---
 
-<div class="archive ed-container" id="collections-archive">
+<div
+  class:list={["archive-shell", { "archive-shell--snowy": snowMode === "always" }]}
+  data-snow-mode={snowMode}
+>
+  {
+    snowMode !== "never" && (
+      <SnowfallOverlay
+        id="archive-snow"
+        density="festive"
+        variant="light"
+        hidden={snowMode !== "always"}
+      />
+    )
+  }
+
+  <div class="archive ed-container" id="collections-archive">
   {/* BARRA EDITORIAL DE FILTROS Y BÚSQUEDA */}
   <div class="archive__bar">
     <div class="archive__tabs" role="tablist" aria-label="Filtrar por colección">
@@ -54,10 +89,25 @@ for (const cat of categories.slice(1)) {
     </div>
   </div>
 
-  {/* CONTADOR ACTIVO */}
-  <p class="archive__status label" id="archive-status" aria-live="polite">
-    Mostrando {allProducts.length} de {allProducts.length} piezas
-  </p>
+  {/* CONTADOR ACTIVO + CONTROL DE NIEVE (WCAG 2.2.2) */}
+  <div class="archive__status-row">
+    <p class="archive__status label" id="archive-status" aria-live="polite">
+      Mostrando {products.length} de {products.length} piezas
+    </p>
+
+    {
+      snowMode !== "never" && (
+        <button
+          type="button"
+          class="archive__snow-toggle"
+          id="archive-snow-toggle"
+          hidden={snowMode !== "always"}
+        >
+          Pausar nieve
+        </button>
+      )
+    }
+  </div>
 
   {/* ESTADO VACÍO */}
   <div class="archive__empty" id="archive-empty" hidden>
@@ -73,11 +123,10 @@ for (const cat of categories.slice(1)) {
   {/* CUADRÍCULA LOOKBOOK */}
   <ul class="archive__grid" id="archive-grid" role="list">
     {
-      allProducts.map((product, index) => {
+      products.map((product, index) => {
         const images =
-          Array.isArray((product as { images?: string[] }).images) &&
-          (product as { images?: string[] }).images!.length > 0
-            ? (product as { images?: string[] }).images!
+          Array.isArray(product.images) && product.images.length > 0
+            ? product.images
             : [product.img];
         return (
           <li
@@ -225,11 +274,38 @@ for (const cat of categories.slice(1)) {
       </div>
     </div>
   </dialog>
+  </div>
 </div>
 
 <script>
   const root = document.getElementById("collections-archive");
   if (root) {
+    const shell = root.closest<HTMLElement>(".archive-shell");
+    const snowMode = shell?.dataset.snowMode || "navidad";
+    const snowLayer = shell?.querySelector<HTMLElement>("#archive-snow");
+    const snowToggleBtn = root.querySelector<HTMLButtonElement>("#archive-snow-toggle");
+    let snowPaused = false;
+
+    const syncSnow = () => {
+      if (!snowLayer) return;
+      const shouldShow =
+        snowMode === "always" || (snowMode === "navidad" && activeCategory === "Navidad");
+      snowLayer.hidden = !shouldShow;
+      shell?.classList.toggle("archive-shell--snowy", shouldShow);
+      if (snowToggleBtn) {
+        snowToggleBtn.hidden = !shouldShow;
+        snowToggleBtn.textContent = snowPaused ? "Activar nieve" : "Pausar nieve";
+      }
+      document.querySelectorAll<HTMLElement>("[data-snowfall]").forEach((el) => {
+        el.dataset.snowPaused = String(snowPaused);
+      });
+    };
+
+    snowToggleBtn?.addEventListener("click", () => {
+      snowPaused = !snowPaused;
+      syncSnow();
+    });
+
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-filter-cat]")];
     const items = [...root.querySelectorAll<HTMLLIElement>(".archive__item")];
     const searchInput = root.querySelector<HTMLInputElement>("#archive-search");
@@ -304,6 +380,8 @@ for (const cat of categories.slice(1)) {
         emptyEl.hidden = shown > 0;
         gridEl.hidden = shown === 0;
       }
+
+      syncSnow();
 
       if (updateUrl) syncUrl();
     };
@@ -508,7 +586,21 @@ for (const cat of categories.slice(1)) {
 </script>
 
 <style>
+  .archive-shell {
+    position: relative;
+    background: var(--tone-bg, var(--color-background));
+    transition: background-color var(--duration) var(--ease-out);
+  }
+
+  .archive-shell--snowy {
+    background:
+      radial-gradient(ellipse 85% 45% at 50% 0%, rgba(255, 253, 245, 0.7), transparent 65%),
+      linear-gradient(180deg, #efe5d1 0%, var(--color-background) 35%, #f2e8d4 100%);
+  }
+
   .archive {
+    position: relative;
+    z-index: 1;
     padding-block-end: var(--space-section);
   }
 
@@ -583,8 +675,44 @@ for (const cat of categories.slice(1)) {
     border-color: var(--color-accent);
   }
 
-  .archive__status {
+  .archive__status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
     margin-block-end: var(--space-l);
+  }
+
+  .archive__status {
+    margin: 0;
+  }
+
+  .archive__snow-toggle {
+    display: none;
+    padding: 0.35rem 0.75rem;
+    background: rgba(255, 253, 245, 0.8);
+    border: var(--border-width) solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .archive__snow-toggle:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+  }
+
+  .archive__snow-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .archive__empty {

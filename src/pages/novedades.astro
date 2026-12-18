@@ -1,0 +1,93 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/editorial/Section.astro";
+import SectionHeader from "../components/editorial/SectionHeader.astro";
+import SnowfallOverlay from "../components/editorial/SnowfallOverlay.astro";
+import CollectionsArchive from "../components/CollectionsArchive.astro";
+import Cta from "../components/editorial/Cta.astro";
+import catalog from "../data/catalog.json";
+
+interface Product {
+  id: number;
+  title: string;
+  category: string;
+  img: string;
+  images?: string[];
+  isNew?: boolean;
+}
+
+const typedCatalog = catalog as Product[];
+const allNew = typedCatalog.filter((item) => item.isNew);
+
+// Protagonismo navideño primero, seguido del resto de incorporaciones recientes
+const navidadNew = allNew.filter((item) => item.category === "Navidad");
+const otherNew = allNew.filter((item) => item.category !== "Navidad");
+const orderedNew = [...navidadNew, ...otherNew];
+
+const novedadesCategories = [
+  "Todas",
+  "Navidad",
+  "Accesorios",
+  "Amigurumi",
+  "Para Bebés",
+];
+---
+
+<Layout
+  title="Novedades de Navidad | Heartmade By M"
+  description="Descubre las novedades navideñas de Heartmade By M: belenes artesanales, Reyes Magos, bolas de Navidad tejidas a mano y las últimas incorporaciones del taller."
+>
+  <Section
+    type="novedades-intro"
+    tone="muted"
+    labelledby="novedades-page-heading"
+    class="novedades-page-intro"
+  >
+    <SnowfallOverlay slot="layer" id="novedades-intro-snow" density="gentle" variant="light" />
+
+    <SectionHeader
+      eyebrow={`Especial Navidad · ${orderedNew.length} piezas recién llegadas`}
+      heading="Novedades *de temporada*"
+      text="Belenes tejidos punto a punto, Reyes Magos artesanales y adornos para el árbol protagonizan nuestras últimas creaciones, junto a nuevos amigurumis, accesorios y detalles para bebés."
+      level={1}
+      headingId="novedades-page-heading"
+      class="novedades-page-intro__header"
+    />
+  </Section>
+
+  <div class="tone-muted novedades-page-wrap">
+    <CollectionsArchive
+      products={orderedNew}
+      categories={novedadesCategories}
+      snowMode="always"
+    />
+  </div>
+
+  <Cta
+    tone="sage"
+    eyebrow="Encargos navideños y archivo"
+    heading="¿Quieres ver el *archivo completo*?"
+    text={`Además de estas ${orderedNew.length} novedades, en el catálogo te esperan las ${catalog.length} piezas artesanales de nuestras cinco colecciones.`}
+    cta={{ label: "Ver todas las colecciones", href: "/collections" }}
+    secondaryCta={{ label: "Consultar un encargo", href: "/#contacto" }}
+    image="/navidad5.webp"
+    imageAlt="Reyes Magos artesanales tejidos a mano en crochet junto al portal de Belén"
+  />
+</Layout>
+
+<style>
+  :global(.section.novedades-page-intro) {
+    padding-block-end: var(--space-l);
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 0%, rgba(255, 253, 245, 0.78), transparent 72%),
+      linear-gradient(180deg, #ece0ca 0%, #efe5d1 100%);
+  }
+
+  :global(.novedades-page-intro__header) {
+    margin-block-end: 0;
+  }
+
+  .novedades-page-wrap {
+    background: var(--tone-bg);
+  }
+</style>
